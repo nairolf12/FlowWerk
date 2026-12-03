@@ -17,6 +17,7 @@
 <meta property="og:site_name" content="flowWerk">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://flow-werk.de/">
+<script>document.documentElement.classList.add('js')</script>
 <title>flowWerk – Apps. Tools. Alles im Flow.</title>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -52,6 +53,7 @@
   --off:#F6F7F4;
   --teal:#19B8A6;
   --teal-deep:#0F8C7E;
+  --teal-text:#0B7268; /* Teal für Text auf Hell: 5,4:1 statt 3,9:1 */
   --blue:#3B82F6;   --blue-rgb:59,130,246;
   --amber:#F59E0B;  --amber-rgb:245,158,11;
   --green:#22C55E;  --green-rgb:34,197,94;
@@ -60,10 +62,10 @@
   /* Text */
   --ink:#17212B;
   --ink-2:rgba(23,33,43,.66);
-  --ink-3:rgba(23,33,43,.44);
+  --ink-3:rgba(23,33,43,.64); /* vorher .44 = 2,7:1, jetzt ≥4,5:1 */
   --on-navy:#F6F7F4;
   --on-navy-2:rgba(246,247,244,.68);
-  --on-navy-3:rgba(246,247,244,.44);
+  --on-navy-3:rgba(246,247,244,.55);
 
   /* Glas (hell) */
   --glass:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
@@ -170,7 +172,7 @@ body::after{
 }
 
 /* ============================ HERO ============================ */
-.hero{position:relative;padding:calc(var(--nav-h) + 96px) 0 110px;overflow:hidden}
+.hero{position:relative;padding:calc(var(--nav-h) + 88px) 0 56px;overflow:hidden}
 .hero-in{position:relative;z-index:3;text-align:center;max-width:840px;margin:0 auto}
 
 .badge{
@@ -226,10 +228,11 @@ h1{
 
 /* ========================= PRODUKTE ========================= */
 .section{position:relative;padding:104px 0}
+.s-products{padding-top:64px}
 .s-head{text-align:center;max-width:620px;margin:0 auto 58px}
 .eyebrow{
   display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--teal-deep);margin-bottom:16px;
+  text-transform:uppercase;color:var(--teal-text);margin-bottom:16px;
 }
 h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;line-height:1.14;color:var(--navy);margin-bottom:14px}
 .s-head p{color:var(--ink-2);font-size:1.02rem;line-height:1.7}
@@ -252,13 +255,13 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;l
   content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s var(--ease);
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(var(--accent-rgb),.16),transparent 62%);
 }
-.card:hover::before{opacity:1}
+.card.is-link:hover::before{opacity:1}
 /* Specular-Kante oben */
 .card::after{
   content:"";position:absolute;top:0;left:14%;right:14%;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
 }
-.card:hover{
+.card.is-link:hover{
   border-color:rgba(var(--accent-rgb),.34);
   box-shadow:var(--glass-shadow-hi),0 34px 60px -32px rgba(var(--accent-rgb),.55);
 }
@@ -280,8 +283,8 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;l
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
   transform:rotate(18deg);transition:left .75s var(--ease);
 }
-.card:hover .tile{transform:translateY(-5px) scale(1.05);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 6px rgba(0,0,0,.12) inset,0 26px 40px -16px rgba(var(--accent-rgb),.75)}
-.card:hover .tile::after{left:130%}
+.card.is-link:hover .tile{transform:translateY(-5px) scale(1.05);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 6px rgba(0,0,0,.12) inset,0 26px 40px -16px rgba(var(--accent-rgb),.75)}
+.card.is-link:hover .tile::after{left:130%}
 .tile svg{width:40px;height:40px;display:block;position:relative;z-index:1}
 
 .p-name{font-size:1.42rem;letter-spacing:-.03em;color:var(--navy);margin-bottom:12px}
@@ -295,19 +298,19 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;l
   color:var(--ink-3);background:rgba(23,33,43,.055);border:1px solid rgba(23,33,43,.07);
 }
 .pill.live{
-  color:var(--teal-deep);background:linear-gradient(140deg,rgba(25,184,166,.18),rgba(25,184,166,.08));
+  color:var(--teal-text);background:linear-gradient(140deg,rgba(25,184,166,.18),rgba(25,184,166,.08));
   border-color:rgba(25,184,166,.3);
 }
 .pill .dot{width:6px;height:6px}
 
 .go{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;min-height:1.3em;
-  font-size:.86rem;font-weight:700;color:var(--accent);
+  font-size:.86rem;font-weight:700;color:var(--accent-ink,var(--accent));
   opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease);
 }
 .go svg{width:14px;height:14px;transition:transform .4s var(--ease)}
-.card:hover .go{opacity:1;transform:none}
-.card:hover .go svg{transform:translateX(4px)}
+.card.is-link:hover .go{opacity:1;transform:none}
+.card.is-link:hover .go svg{transform:translateX(4px)}
 
 /* ==================== WEBSITES (Dienstleistung) ==================== */
 .svc{padding-top:0}
@@ -329,7 +332,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;l
 }
 .svc-card h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:14px}
 .svc-card p{color:var(--ink-2);font-size:1rem;line-height:1.74;max-width:520px}
-.svc-go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:.92rem;font-weight:700;color:var(--teal-deep)}
+.svc-go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:.92rem;font-weight:700;color:var(--teal-text)}
 .svc-go svg{width:15px;height:15px;transition:transform .4s var(--ease)}
 .svc-card:hover .svc-go svg{transform:translateX(5px)}
 .svc-list{list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -440,12 +443,12 @@ footer::before{
   text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* ========================= REVEAL ========================= */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .rv{opacity:1;transform:none}
+  .js .rv{opacity:1;transform:none}
   .mark::after{transform:scaleX(1)}
   .logo .wv path{stroke-dashoffset:0}
 }
@@ -554,7 +557,7 @@ footer::before{
 </header>
 
 <!-- ========================= PRODUKTE ========================= -->
-<section class="section" id="produkte">
+<section class="section s-products" id="produkte">
   <div class="ambient" aria-hidden="true">
     <div class="blob b-grid-l"></div>
     <div class="blob b-grid-r"></div>
@@ -569,7 +572,7 @@ footer::before{
 
     <div class="grid">
 
-      <a href="sumflow.html" class="card is-link rv" style="--accent:#3B82F6;--accent-rgb:59,130,246" aria-label="sumFlow – zur Produktseite">
+      <a href="sumflow.html" class="card is-link rv" style="--accent:#3B82F6;--accent-rgb:59,130,246;--accent-ink:#2563EB" aria-label="sumFlow – zur Produktseite">
         <div class="tile">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="24" width="8" height="14" fill="#F6F7F4"/><rect x="16" y="15" width="8" height="23" fill="#F6F7F4"/><rect x="28" y="5" width="8" height="33" fill="#F6F7F4"/></svg>
         </div>
@@ -726,7 +729,7 @@ footer::before{
       </div>
       <div class="f-links">
         <a href="websites.html">Websites</a>
-        <button onclick="om('ovi')">Impressum</button>
+        <button onclick="om('ovi')" aria-haspopup="dialog">Impressum</button>
         <a href="datenschutz-flowwerk.html">Datenschutz</a>
         <a href="https://www.instagram.com/flowwerk_software/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:info@flow-werk.de">Kontakt</a>
@@ -753,7 +756,7 @@ footer::before{
       <h3>Umsatzsteuer</h3>
       <p>Gemäß §19 UStG wird keine Umsatzsteuer ausgewiesen.</p>
       <h3>Haftung für Inhalte</h3>
-      <p>Als Diensteanbieter sind wir gemäß §7 Abs.1 TMG für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.</p>
+      <p>Als Diensteanbieter sind wir gemäß §7 Abs.1 DDG für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.</p>
       <h3>Urheberrecht</h3>
       <p>Die erstellten Inhalte unterliegen dem deutschen Urheberrecht. Vervielfältigung bedarf der schriftlichen Zustimmung.</p>
     </div>
@@ -786,7 +789,7 @@ footer::before{
 
   /* Karten: Lichtreflex + sanfte 3D-Neigung */
   if(!reduce && window.matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.card').forEach(function(card){
+    document.querySelectorAll('.card.is-link').forEach(function(card){
       var raf = null, rect = null;
       card.addEventListener('pointerenter', function(){ rect = card.getBoundingClientRect(); });
       card.addEventListener('pointermove', function(ev){
@@ -818,13 +821,33 @@ footer::before{
   });
 })();
 
-function om(id){ document.getElementById(id).classList.add('show'); document.body.style.overflow='hidden'; }
-function cm(id){ document.getElementById(id).classList.remove('show'); document.body.style.overflow=''; }
+/* Dialog: Fokus hinein, Tab bleibt im Dialog, beim Schließen zurück zum Auslöser */
+var lastFocus = null;
+function om(id){
+  var o = document.getElementById(id);
+  lastFocus = document.activeElement;
+  o.classList.add('show'); document.body.style.overflow='hidden';
+  var b = o.querySelector('.mcl'); if(b) b.focus();
+}
+function cm(id){
+  document.getElementById(id).classList.remove('show'); document.body.style.overflow='';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
 document.querySelectorAll('.ov').forEach(function(o){
   o.addEventListener('click', function(e){ if(e.target === o) cm(o.id); });
 });
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') document.querySelectorAll('.ov.show').forEach(function(o){ cm(o.id); });
+  if(e.key === 'Tab'){
+    var o = document.querySelector('.ov.show'); if(!o) return;
+    var f = o.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    else if(!o.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+  }
 });
 </script>
 
