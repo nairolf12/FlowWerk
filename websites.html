@@ -274,6 +274,29 @@ h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700;letter-spacing:-.032em;l
 .step p{font-size:.89rem;color:var(--ink-2);line-height:1.66}
 
 /* Passt / passt nicht */
+/* Referenz */
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-width:960px;margin:0 auto;padding:0;overflow:hidden}
+.ref-face{position:relative;background:#F3E9DC;display:flex;align-items:center;justify-content:center;padding:44px 40px;border-right:1px solid rgba(23,33,43,.06)}
+.ref-face img{display:block;width:100%;max-width:272px;height:auto;border-radius:26px;border:6px solid #17212B;box-shadow:0 30px 60px -28px rgba(23,33,43,.55)}
+.ref-body{padding:44px 42px}
+.ref-body h3{font-size:1.3rem;font-weight:700;letter-spacing:-.025em;color:var(--navy);margin-bottom:6px}
+.ref-body .ref-meta{font-size:.82rem;color:var(--ink-3);margin-bottom:18px}
+.ref-body p{font-size:.93rem;color:var(--ink-2);line-height:1.7;margin-bottom:16px}
+.ref-list{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
+.ref-list li{position:relative;padding-left:22px;font-size:.9rem;color:var(--ink-2);line-height:1.55}
+.ref-list li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.ref + .ref{margin-top:22px}
+.ref-wip .ref-face{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 40px 44px}
+.ref-face img.ref-logo{display:block;width:100%;max-width:190px;height:auto;margin:4px auto 0;border:0;border-radius:0;box-shadow:none}
+.ref-wip .ref-url{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin-bottom:18px}
+.ref-wip .ref-claim{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--navy)}
+.ref-wip .ref-sub{margin-top:22px;font-size:.86rem;color:var(--ink-2);line-height:1.6;max-width:280px}
+.ref-badge{display:inline-block;margin-bottom:26px;padding:5px 12px;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--navy);background:#fff;border:1.5px solid var(--teal)}
+.ref-wip .ref-body .ref-list{margin-bottom:0}
+.ref-quote{margin:0 0 26px;padding:18px 20px;border-left:3px solid var(--teal);background:rgba(var(--teal-rgb),.06);border-radius:0 12px 12px 0}
+.ref-quote p{font-size:.93rem;color:var(--navy);line-height:1.65;margin:0 0 10px}
+.ref-quote .ref-who{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+@media(max-width:820px){.ref{grid-template-columns:1fr;max-width:560px}.ref-face{border-right:0;border-bottom:1px solid rgba(23,33,43,.06);padding:36px 30px}.ref-face img{max-width:220px}.ref-body{padding:34px 28px}}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto}
 @media(max-width:820px){.fit{grid-template-columns:1fr;max-width:520px}}
 .fitbox{
@@ -597,6 +620,66 @@ p,li{text-wrap:pretty}
   </div>
 </section>
 
+<!-- ========================= REFERENZ ========================= -->
+<section class="section" id="referenz" style="padding-top:0">
+  <div class="c">
+    <div class="s-head rv">
+      <div class="eyebrow">Referenz</div>
+      <h2>Schon online &ndash; und in Arbeit</h2>
+      <p>Seiten, die ich gebaut habe oder gerade baue &mdash; am besten auf dem Handy anschauen.</p>
+    </div>
+    <article class="card ref rv">
+      <div class="ref-face">
+        <img src="referenzen/plotterstueble.jpg" width="640" height="1215" loading="lazy"
+             alt="Startseite von flos-plotterstueble.de auf dem Handy: &bdquo;Dein Name. Dein Motiv. Flo macht&rsquo;s drauf.&ldquo;">
+      </div>
+      <div class="ref-body">
+        <h3>Plotterst&uuml;ble</h3>
+        <div class="ref-meta">Handgemachte Einzelst&uuml;cke &middot; Oberboihingen &middot; 2026</div>
+        <p>Textilien, Holz und Gl&auml;ser, jedes St&uuml;ck nach Wunsch beschriftet. Statt eines
+          Onlineshops f&uuml;hrt die Seite zu einer pers&ouml;nlichen Anfrage &mdash; passend zu einem
+          Betrieb, der jedes Teil einzeln fertigt.</p>
+        <ul class="ref-list">
+          <li>Gestaltungsvorschau nach Produktart</li>
+          <li>Anfragezettel, der eine fertig ausgef&uuml;llte E-Mail erzeugt</li>
+          <li>Ablauf in vier Schritten, h&auml;ufige Fragen, pers&ouml;nlicher Teil</li>
+          <li>Ohne Cookies und ohne Tracking</li>
+        </ul>
+        <blockquote class="ref-quote">
+          <p>&bdquo;Ich wollte keinen Onlineshop, sondern dass mir die Leute einfach schreiben,
+            was sie sich vorstellen. Jetzt kommen die Anfragen so bei mir an, dass ich direkt
+            loslegen kann &ndash; und um die Technik muss ich mich nicht k&uuml;mmern.&ldquo;</p>
+          <div class="ref-who">Florence Hau&szlig;mann, Plotterst&uuml;ble</div>
+        </blockquote>
+        <a href="https://www.flos-plotterstueble.de" class="btn btn-ghost" target="_blank" rel="noopener">
+          Seite ansehen
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="card ref ref-wip rv">
+      <div class="ref-face">
+        <span class="ref-badge">In Arbeit</span>
+        <img class="ref-logo" src="referenzen/physio-ege-logo.svg" width="1155" height="1362" loading="lazy"
+             alt="Logo Martin Ege Physiotherapie">
+        <div class="ref-sub">Seit 1986 in Wendlingen &middot; neuer Auftritt zum 40-j&auml;hrigen Jubil&auml;um</div>
+      </div>
+      <div class="ref-body">
+        <h3>Physiotherapie Martin Ege</h3>
+        <div class="ref-meta">Physiotherapiepraxis &middot; Wendlingen am Neckar &middot; Relaunch 2026</div>
+        <p>Die bestehende Seite wird neu gestaltet und modernisiert &mdash; zuerst f&uuml;rs Handy
+          gebaut, weil Patienten die Praxis meist unterwegs suchen.</p>
+        <ul class="ref-list">
+          <li>Anrufen mit einem Tipp, auf jeder Seite erreichbar</li>
+          <li>&Ouml;ffnungszeiten auf einen Blick</li>
+          <li>&bdquo;Ihr erster Termin&ldquo; &mdash; Ablauf f&uuml;r neue Patienten</li>
+          <li>Gut lesbar, gro&szlig;e Schrift, auch ohne Maus bedienbar</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- ========================= PASST / PASST NICHT ========================= -->
 <section class="section" id="passt" style="padding-top:0">
   <div class="c">
@@ -681,6 +764,7 @@ p,li{text-wrap:pretty}
         <a href="sumflow.html">sumFlow</a>
         <button onclick="om('ovi')">Impressum</button>
         <a href="datenschutz-flowwerk.html">Datenschutz</a>
+        <a href="https://www.instagram.com/flowwerk_software/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:info@flow-werk.de">Kontakt</a>
       </div>
     </div>
