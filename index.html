@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="flowWerk – die Entwicklungsschmiede aus Oberboihingen. Schlanke, lokale Apps und Tools für kleine Teams und Selbstständige: sumFlow, stafFlow, docFlow und packFlow. Dazu Websites für kleine Betriebe.">
+<meta name="description" content="flowWerk – die Entwicklungsschmiede aus Oberboihingen. Praxisnahe Apps und Tools für kleine Teams und Selbstständige: sumFlow, stafFlow, docFlow und packFlow. Dazu Websites für kleine Betriebe.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="flowWerk – Apps. Tools. Alles im Flow.">
 <meta property="og:description" content="Software aus einer Entwicklungsschmiede: sumFlow, stafFlow, docFlow, packFlow.">
@@ -17,7 +18,6 @@
 <meta property="og:site_name" content="flowWerk">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://flow-werk.de/">
-<script>document.documentElement.classList.add('js')</script>
 <title>flowWerk – Apps. Tools. Alles im Flow.</title>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -25,7 +25,6 @@
    Manrope – lokal gehostet, SIL Open Font License 1.1 (fonts/Manrope-OFL.txt)
    Bewusst keine Einbindung von Google Fonts: so wird beim Seitenaufruf
    keine IP-Adresse der Besucher an Dritte übertragen.
-   Variabler Schnitt, deckt die Strichstärken 200 bis 800 ab.
    ------------------------------------------------------------------ */
 @font-face{
   font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;
@@ -40,417 +39,249 @@
 
 /* ============================================================
    flowWerk – Startseite
-   Design-System: Graphite Navy / Off White / Flow Teal
-   Produktfarben: Accounting Blue, Staffing Amber,
-                  Team Green, Deploy Violet
+   Gebaut nach dem CI-Datenblatt (Stand November 2026):
+   - nur die sieben Markenfarben, ausschließlich 100 % Volltöne:
+     keine Verläufe, Transparenzen, Schatten, Glows oder 3D-Effekte
+   - Text nur in Graphite Navy oder Off White;
+     Flow Teal nur als grafischer Akzent, nie als Textfarbe
+   - Manrope in Light, Regular, Semibold, Bold
+   - Logos nur als Originaldateien aus dem Logopaket (logos/)
+   - Icons linear, einheitliche Strichstärke, runde Enden,
+     in Graphite Navy oder Off White
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  /* Marke */
-  --navy:#17212B;
-  --navy-soft:#1F2C39;
-  --off:#F6F7F4;
-  --teal:#19B8A6;
-  --teal-deep:#0F8C7E;
-  --teal-text:#0B7268; /* Teal für Text auf Hell: 5,4:1 statt 3,9:1 */
-  --blue:#3B82F6;   --blue-rgb:59,130,246;
-  --amber:#F59E0B;  --amber-rgb:245,158,11;
-  --green:#22C55E;  --green-rgb:34,197,94;
-  --violet:#8B5CF6; --violet-rgb:139,92,246;
-
-  /* Text */
-  --ink:#17212B;
-  --ink-2:rgba(23,33,43,.66);
-  --ink-3:rgba(23,33,43,.64); /* vorher .44 = 2,7:1, jetzt ≥4,5:1 */
-  --on-navy:#F6F7F4;
-  --on-navy-2:rgba(246,247,244,.68);
-  --on-navy-3:rgba(246,247,244,.55);
-
-  /* Glas (hell) */
-  --glass:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,255,255,.44));
-  --glass-brd:rgba(255,255,255,.75);
-  --glass-ring:rgba(23,33,43,.07);
-  --glass-shadow:
-    0 1px 0 rgba(255,255,255,.9) inset,
-    0 -1px 0 rgba(23,33,43,.03) inset,
-    0 2px 6px rgba(23,33,43,.03),
-    0 24px 48px -28px rgba(23,33,43,.26);
-  --glass-shadow-hi:
-    0 1px 0 rgba(255,255,255,1) inset,
-    0 -1px 0 rgba(23,33,43,.04) inset,
-    0 4px 10px rgba(23,33,43,.04),
-    0 40px 70px -30px rgba(23,33,43,.34);
-
-  /* Glas (dunkel, auf Navy) */
-  --glass-d:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
-  --glass-d-brd:rgba(255,255,255,.14);
+  --navy:#17212B;   /* Graphite Navy  – Primärfarbe, Schrift */
+  --off:#F6F7F4;    /* Off White      – Hintergrund, Negativ */
+  --teal:#19B8A6;   /* Flow Teal      – Akzent flowWerk */
+  --blue:#3B82F6;   /* Accounting Blue – sumFlow */
+  --amber:#F59E0B;  /* Staffing Amber  – stafFlow */
+  --green:#22C55E;  /* Team Green      – docFlow */
+  --violet:#8B5CF6; /* Deploy Violet   – packFlow */
 
   --ease:cubic-bezier(.2,.8,.2,1);
-  --ease-soft:cubic-bezier(.4,0,.2,1);
-  --r-s:14px; --r-m:20px; --r-l:28px; --r-xl:36px;
+  --r-s:12px; --r-m:18px; --r-l:24px;
   --max:1200px;
-  --nav-h:74px;
+  --nav-h:72px;
+  --line:1px solid var(--navy);
   --font:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;
 }
 
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{
-  font-family:var(--font);background:var(--off);color:var(--ink);
-  overflow-x:hidden;line-height:1.6;
-}
+body{font-family:var(--font);background:var(--off);color:var(--navy);line-height:1.6;font-weight:400}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-::selection{background:rgba(25,184,166,.26);color:var(--navy)}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+::selection{background:var(--teal);color:var(--navy)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
+.on-navy :focus-visible{outline-color:var(--off)}
 
-/* Feines Korn – gibt den Glasflächen Textur */
-body::after{
-  content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.038;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.c{max-width:var(--max);margin:0 auto;padding:0 28px}
+@media(max-width:560px){.c{padding:0 20px}}
+
+/* Kleine Rubrik über Überschriften – Navy, Teal-Strich als Akzent */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:18px;
 }
-
-.c{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative;z-index:3}
-
-/* ---------- Ambientes Licht (Farbverläufe im Hintergrund) ---------- */
-.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
-.b-teal  {width:640px;height:640px;background:radial-gradient(circle,rgba(25,184,166,.36),transparent 68%);top:-230px;right:-140px;animation:drift1 24s ease-in-out infinite alternate}
-.b-blue  {width:520px;height:520px;background:radial-gradient(circle,rgba(59,130,246,.24),transparent 68%);top:140px;left:-190px;animation:drift2 28s ease-in-out infinite alternate}
-.b-violet{width:460px;height:460px;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 68%);bottom:-140px;right:10%;animation:drift3 32s ease-in-out infinite alternate}
-.b-amber {width:380px;height:380px;background:radial-gradient(circle,rgba(245,158,11,.18),transparent 68%);bottom:40px;left:16%;animation:drift1 26s ease-in-out infinite alternate-reverse}
-/* Licht hinter der Produktreihe, damit das Glas etwas zu brechen hat */
-.b-grid-l{width:620px;height:620px;background:radial-gradient(circle,rgba(25,184,166,.26),transparent 66%);top:22%;left:-12%;animation:drift2 30s ease-in-out infinite alternate}
-.b-grid-r{width:560px;height:560px;background:radial-gradient(circle,rgba(59,130,246,.22),transparent 66%);top:30%;right:-10%;animation:drift3 34s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate3d(-60px,48px,0) scale(1.12)}}
-@keyframes drift2{to{transform:translate3d(70px,-40px,0) scale(1.08)}}
-@keyframes drift3{to{transform:translate3d(-40px,-60px,0) scale(1.14)}}
-
-@keyframes draw{to{stroke-dashoffset:0}}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--teal);flex-shrink:0}
 
 /* ============================ NAV ============================ */
 .nav{
-  position:fixed;top:0;left:0;right:0;z-index:900;height:var(--nav-h);
-  display:flex;align-items:center;
-  background:rgba(246,247,244,.62);
-  backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  border-bottom:1px solid transparent;
-  transition:background .35s var(--ease-soft),border-color .35s var(--ease-soft),box-shadow .35s var(--ease-soft);
+  position:sticky;top:0;z-index:900;height:var(--nav-h);
+  display:flex;align-items:center;background:var(--off);
+  border-bottom:1px solid var(--off);transition:border-color .3s var(--ease);
 }
-.nav.scrolled{
-  background:rgba(246,247,244,.82);
-  border-bottom-color:rgba(23,33,43,.09);
-  box-shadow:0 8px 32px -24px rgba(23,33,43,.5);
-}
+.nav.scrolled{border-bottom-color:var(--navy)}
 .nav-i{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:11px}
-.logo svg{display:block;flex-shrink:0;overflow:visible}
-.logo .wv path{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.5s var(--ease) .15s forwards}
-.logo-text{font-size:1.3rem;line-height:1;letter-spacing:-.035em;color:var(--navy);white-space:nowrap}
-.logo-text b{font-weight:700}
-.logo-text span{font-weight:400}
-.nav-links{display:flex;align-items:center;gap:6px;list-style:none}
-.nav-links a{
-  font-size:.88rem;font-weight:600;color:var(--ink-2);padding:9px 15px;border-radius:999px;
-  transition:color .2s,background .3s var(--ease);
+.logo img{height:26px;width:auto}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{position:relative;display:block;font-size:.9rem;font-weight:600;padding:8px 14px}
+.nav-links a::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:1px;
+  background:var(--teal);transform:scaleX(0);transform-origin:left center;transition:transform .3s var(--ease);
 }
-.nav-links a:hover{color:var(--navy);background:rgba(255,255,255,.7)}
+.nav-links a:hover::after{transform:scaleX(1)}
 .nav-cta{
-  display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;
-  color:var(--on-navy);background:var(--navy);padding:11px 20px;border-radius:999px;white-space:nowrap;
-  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 10px 24px -12px rgba(23,33,43,.85);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  display:inline-flex;align-items:center;font-size:.88rem;font-weight:700;white-space:nowrap;
+  color:var(--off);background:var(--navy);padding:11px 20px;border-radius:999px;
+  transition:background .25s var(--ease),color .25s var(--ease);
 }
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 18px 32px -14px rgba(23,33,43,.9)}
+.nav-cta:hover{background:var(--teal);color:var(--navy)}
 @media(max-width:820px){.nav-links{display:none}}
 @media(max-width:560px){
   .nav-i{padding:0 20px}
-  .logo-text{font-size:1.16rem}
+  .logo img{height:22px}
   .nav-cta{padding:10px 16px;font-size:.82rem}
   .nav-cta .long{display:none}
 }
 
 /* ============================ HERO ============================ */
-.hero{position:relative;padding:calc(var(--nav-h) + 88px) 0 56px;overflow:hidden}
-.hero-in{position:relative;z-index:3;text-align:center;max-width:840px;margin:0 auto}
+.hero{padding:88px 0 72px;text-align:center}
+.hero-in{max-width:860px;margin:0 auto}
 
 .badge{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);
-  padding:9px 18px 9px 15px;border-radius:999px;margin-bottom:30px;
-  background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
-  box-shadow:var(--glass-shadow);
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 18px 9px 15px;border-radius:999px;margin-bottom:32px;border:var(--line);
 }
-.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);position:relative;flex-shrink:0}
-.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--teal);opacity:.35;animation:ping 2.4s var(--ease) infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:.45}70%,100%{transform:scale(1.9);opacity:0}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+@media(max-width:560px){.badge{font-size:.62rem;letter-spacing:.08em;padding:8px 14px 8px 12px;gap:8px}}
 
 h1{
-  font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:800;line-height:1.04;
-  letter-spacing:-.042em;color:var(--navy);margin-bottom:26px;
+  font-size:clamp(2.7rem,7vw,5rem);font-weight:700;line-height:1.04;
+  letter-spacing:-.04em;margin-bottom:28px;
 }
+/* Teal-Strich unter „im Flow.“ – wie die Linie unter dem Claim im Datenblatt */
 .mark{position:relative;display:inline-block;white-space:nowrap}
 .mark::after{
-  content:"";position:absolute;left:-.07em;right:-.07em;bottom:.13em;height:.26em;z-index:-1;
-  background:linear-gradient(100deg,rgba(25,184,166,.5),rgba(25,184,166,.24));
-  border-radius:3px;transform:scaleX(0) rotate(-.7deg);transform-origin:left center;
-  animation:swipe 1s var(--ease) .75s forwards;
+  content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.09em;border-radius:3px;
+  background:var(--teal);transform:scaleX(0);transform-origin:left center;
+  animation:swipe .9s var(--ease) .3s forwards;
 }
-@keyframes swipe{to{transform:scaleX(1) rotate(-.7deg)}}
+@keyframes swipe{to{transform:scaleX(1)}}
 
-.lead{font-size:clamp(1.02rem,1.5vw,1.16rem);color:var(--ink-2);line-height:1.74;max-width:610px;margin:0 auto 38px}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.7;max-width:620px;margin:0 auto 38px}
 
 .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;gap:10px;font-size:.95rem;font-weight:700;
-  padding:15px 28px;border-radius:999px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;
+  padding:14px 26px;border-radius:999px;border:1.5px solid var(--navy);
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
 }
-.btn svg{width:17px;height:17px;flex-shrink:0;transition:transform .35s var(--ease)}
-.btn-primary{
-  color:var(--on-navy);
-  background:linear-gradient(140deg,#243342,var(--navy) 55%);
-  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 18px 34px -16px rgba(23,33,43,.85);
-}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.24) inset,0 26px 44px -18px rgba(23,33,43,.9)}
+.btn svg{width:17px;height:17px;flex-shrink:0;transition:transform .3s var(--ease)}
+.btn-primary{color:var(--off);background:var(--navy)}
+.btn-primary:hover{background:var(--teal);border-color:var(--teal);color:var(--navy)}
 .btn-primary:hover svg{transform:translateX(4px)}
-.btn-ghost{
-  color:var(--navy);background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
-  box-shadow:var(--glass-shadow);
-}
-.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--glass-shadow-hi)}
-
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:44px;font-size:.84rem;font-weight:600;color:var(--ink-3)}
-.trust span{display:inline-flex;align-items:center;gap:8px}
-.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.btn-ghost{color:var(--navy);background:var(--off)}
+.btn-ghost:hover{background:var(--navy);color:var(--off)}
 
 /* ========================= PRODUKTE ========================= */
-.section{position:relative;padding:104px 0}
-.s-products{padding-top:64px}
-.s-head{text-align:center;max-width:620px;margin:0 auto 58px}
-.eyebrow{
-  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--teal-text);margin-bottom:16px;
+.section{padding:72px 0 96px}
+.s-head{text-align:center;max-width:640px;margin:0 auto 48px}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;line-height:1.14;margin-bottom:14px}
+.s-head p{font-size:1.05rem;line-height:1.7}
+
+/* sumFlow – das verfügbare Produkt, darum groß */
+.feature{
+  display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:48px;
+  padding:48px 52px;border-radius:var(--r-l);border:var(--line);background:var(--off);
+  margin-bottom:22px;transition:border-color .25s var(--ease);
 }
-h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.032em;line-height:1.14;color:var(--navy);margin-bottom:14px}
-.s-head p{color:var(--ink-2);font-size:1.02rem;line-height:1.7}
+.feature:hover{border-color:var(--blue)}
+.feature-logo{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.feature-logo img{height:118px;width:auto}
+.claim{font-size:1rem;font-weight:600}
+.feature-txt p{font-size:1.02rem;line-height:1.72;margin-bottom:22px}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.facts li{
+  display:inline-flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600;
+  padding:8px 16px 8px 13px;border-radius:999px;border:1.5px solid var(--blue);
+}
+.facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.feature-foot{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:700;
+  text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:5px}
+.go svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.feature:hover .go svg{transform:translateX(4px)}
+@media(max-width:900px){
+  .feature{grid-template-columns:1fr;gap:30px;padding:40px 30px}
+}
+@media(max-width:560px){.feature{padding:34px 22px}.feature-logo img{height:96px}}
 
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1400px}
-@media(max-width:1040px){.grid{grid-template-columns:repeat(2,1fr);max-width:720px;margin:0 auto}}
-@media(max-width:600px){.grid{grid-template-columns:1fr;max-width:420px}}
-
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
 .card{
-  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
-  padding:38px 28px 32px;border-radius:var(--r-l);overflow:hidden;isolation:isolate;
-  background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-  box-shadow:var(--glass-shadow);
-  transform-style:preserve-3d;
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s var(--ease);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:36px 28px 30px;border-radius:var(--r-l);border:var(--line);
 }
-/* Cursor-Lichtreflex */
-.card::before{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s var(--ease);
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(var(--accent-rgb),.16),transparent 62%);
-}
-.card.is-link:hover::before{opacity:1}
-/* Specular-Kante oben */
-.card::after{
-  content:"";position:absolute;top:0;left:14%;right:14%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
-}
-.card.is-link:hover{
-  border-color:rgba(var(--accent-rgb),.34);
-  box-shadow:var(--glass-shadow-hi),0 34px 60px -32px rgba(var(--accent-rgb),.55);
-}
-.card.is-link{cursor:pointer}
-
-.tile{
-  position:relative;width:86px;height:86px;border-radius:24px;margin-bottom:24px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:linear-gradient(158deg,rgba(255,255,255,.34),rgba(255,255,255,0) 52%),var(--accent);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.5) inset,
-    0 -2px 6px rgba(0,0,0,.12) inset,
-    0 18px 30px -14px rgba(var(--accent-rgb),.65);
-  transition:transform .55s var(--ease),box-shadow .55s var(--ease);
-}
-/* Glanzstreifen, der beim Hover über die Kachel wandert */
-.tile::after{
-  content:"";position:absolute;top:-60%;left:-120%;width:60%;height:220%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
-  transform:rotate(18deg);transition:left .75s var(--ease);
-}
-.card.is-link:hover .tile{transform:translateY(-5px) scale(1.05);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 6px rgba(0,0,0,.12) inset,0 26px 40px -16px rgba(var(--accent-rgb),.75)}
-.card.is-link:hover .tile::after{left:130%}
-.tile svg{width:40px;height:40px;display:block;position:relative;z-index:1}
-
-.p-name{font-size:1.42rem;letter-spacing:-.03em;color:var(--navy);margin-bottom:12px}
-.p-name b{font-weight:700}
-.p-name span{font-weight:400}
-.p-desc{font-size:.92rem;color:var(--ink-2);line-height:1.68;margin-bottom:22px;flex:1}
+.card img{height:84px;width:auto;margin-bottom:14px}
+.card .claim{font-size:.9rem;margin-bottom:12px}
+.p-desc{font-size:.94rem;line-height:1.66;margin-bottom:22px;flex:1}
 
 .pill{
-  display:inline-flex;align-items:center;gap:7px;font-size:.71rem;font-weight:700;
-  letter-spacing:.09em;text-transform:uppercase;padding:7px 15px;border-radius:999px;
-  color:var(--ink-3);background:rgba(23,33,43,.055);border:1px solid rgba(23,33,43,.07);
+  display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;padding:7px 15px;border-radius:999px;border:var(--line);
 }
-.pill.live{
-  color:var(--teal-text);background:linear-gradient(140deg,rgba(25,184,166,.18),rgba(25,184,166,.08));
-  border-color:rgba(25,184,166,.3);
-}
-.pill .dot{width:6px;height:6px}
-
-.go{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;min-height:1.3em;
-  font-size:.86rem;font-weight:700;color:var(--accent-ink,var(--accent));
-  opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease);
-}
-.go svg{width:14px;height:14px;transition:transform .4s var(--ease)}
-.card.is-link:hover .go{opacity:1;transform:none}
-.card.is-link:hover .go svg{transform:translateX(4px)}
+.pill .dot{width:7px;height:7px}
 
 /* ==================== WEBSITES (Dienstleistung) ==================== */
 .svc{padding-top:0}
 .svc-card{
   display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
-  position:relative;overflow:hidden;padding:54px 48px;border-radius:var(--r-xl);
-  background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:var(--glass-shadow);
-  transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s var(--ease);
+  padding:52px;border-radius:var(--r-l);border:var(--line);
+  transition:border-color .25s var(--ease);
 }
-.svc-card::after{
-  content:"";position:absolute;top:0;left:18%;right:18%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
-}
-.svc-card:hover{
-  transform:translateY(-5px);border-color:rgba(25,184,166,.34);
-  box-shadow:var(--glass-shadow-hi),0 36px 64px -34px rgba(25,184,166,.5);
-}
-.svc-card h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:14px}
-.svc-card p{color:var(--ink-2);font-size:1rem;line-height:1.74;max-width:520px}
-.svc-go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:.92rem;font-weight:700;color:var(--teal-text)}
-.svc-go svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.svc-card:hover{border-color:var(--teal)}
+.svc-card h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.svc-card p{font-size:1rem;line-height:1.74;max-width:520px}
+.svc-go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:.92rem;font-weight:700;
+  text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:5px}
+.svc-go svg{width:15px;height:15px;transition:transform .3s var(--ease)}
 .svc-card:hover .svc-go svg{transform:translateX(5px)}
 .svc-list{list-style:none;display:flex;flex-direction:column;gap:12px}
 .svc-list li{
   display:flex;align-items:center;gap:13px;padding:15px 18px;border-radius:var(--r-s);
-  background:rgba(255,255,255,.55);border:1px solid rgba(23,33,43,.06);
-  font-size:.92rem;font-weight:600;color:var(--navy);
+  border:var(--line);font-size:.94rem;font-weight:600;
 }
-.svc-list svg{width:19px;height:19px;flex-shrink:0;color:var(--teal-deep)}
-@media(max-width:940px){
-  .svc-card{grid-template-columns:1fr;gap:34px;padding:44px 32px}
-  .svc-card p{max-width:none}
-}
-@media(max-width:560px){.svc-card{padding:38px 24px}}
+.svc-list svg{width:20px;height:20px;flex-shrink:0}
+@media(max-width:940px){.svc-card{grid-template-columns:1fr;gap:34px;padding:42px 30px}.svc-card p{max-width:none}}
+@media(max-width:560px){.svc-card{padding:34px 22px}}
 
 /* ========================= MARKE (Navy) ========================= */
-.brand{
-  position:relative;overflow:hidden;color:var(--on-navy);
-  background:linear-gradient(165deg,#1B2735,var(--navy) 58%);
-  padding:110px 0;margin-top:20px;
-}
-.brand::before{
-  content:"";position:absolute;width:760px;height:760px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(25,184,166,.28),transparent 68%);
-  filter:blur(90px);top:-320px;left:-160px;
-}
-.brand::after{
-  content:"";position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(59,130,246,.2),transparent 68%);
-  filter:blur(90px);bottom:-260px;right:-120px;
-}
+.brand{background:var(--navy);color:var(--off);padding:104px 0}
 .brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-@media(max-width:940px){.brand-grid{grid-template-columns:1fr;gap:48px}}
-.brand h2{color:var(--on-navy);font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin-bottom:24px}
-.rule{width:64px;height:4px;border-radius:2px;background:var(--teal);margin-bottom:24px}
-.brand p{color:var(--on-navy-2);font-size:1.02rem;line-height:1.76;max-width:460px}
-.brand .eyebrow{color:var(--teal)}
-
-.values{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:940px){.brand-grid{grid-template-columns:1fr;gap:52px}}
+.brand h2{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.08;margin-bottom:26px}
+.rule{width:64px;height:4px;border-radius:2px;background:var(--teal);margin-bottom:26px}
+.brand p{font-size:1.04rem;line-height:1.76;max-width:470px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:34px 36px}
 @media(max-width:520px){.values{grid-template-columns:1fr}}
-.value{
-  padding:24px 22px;border-radius:var(--r-m);
-  background:var(--glass-d);border:1px solid var(--glass-d-brd);
-  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
-  box-shadow:0 1px 0 rgba(255,255,255,.1) inset;
-  transition:transform .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease);
-}
-.value:hover{transform:translateY(-4px);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border-color:rgba(25,184,166,.4)}
-.value svg{width:30px;height:30px;display:block;margin-bottom:16px}
-.value h3{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;color:var(--on-navy)}
-.value p{font-size:.9rem;color:var(--on-navy-2);line-height:1.58;max-width:none}
+.value svg{width:28px;height:28px;display:block;margin-bottom:14px}
+.value h3{font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.value p{font-size:.94rem;line-height:1.58}
 
 /* ========================= KONTAKT ========================= */
-.contact{position:relative;padding:104px 0 120px;overflow:hidden}
-.contact-card{
-  position:relative;text-align:center;padding:64px 40px;border-radius:var(--r-xl);overflow:hidden;
-  background:var(--glass);border:1px solid var(--glass-brd);
-  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:var(--glass-shadow);
-}
-.contact-card::after{
-  content:"";position:absolute;top:0;left:20%;right:20%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
-}
-.contact-card h2{margin-bottom:16px}
-.contact-card p{color:var(--ink-2);font-size:1.02rem;max-width:520px;margin:0 auto 34px;line-height:1.72}
-@media(max-width:600px){.contact-card{padding:48px 24px}}
+.contact{padding:104px 0 112px}
+.contact-card{text-align:center;padding:60px 40px;border-radius:var(--r-l);border:var(--line)}
+.contact-card p{font-size:1.04rem;max-width:520px;margin:0 auto 32px;line-height:1.72}
+@media(max-width:600px){.contact-card{padding:46px 22px}}
 
 /* ========================= FOOTER ========================= */
-footer{position:relative;background:var(--navy);color:var(--on-navy);padding:56px 0 30px;overflow:hidden}
-footer::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(25,184,166,.6),transparent);
-}
+footer{background:var(--navy);color:var(--off);padding:56px 0 30px;border-top:3px solid var(--teal)}
 .f-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:28px;margin-bottom:34px}
-.f-brand .logo-text{color:var(--on-navy)}
-.f-tag{font-size:.88rem;color:var(--on-navy-2);margin-top:12px}
+.f-brand img{height:26px;width:auto}
+.f-tag{font-size:.9rem;margin-top:14px}
 .f-links{display:flex;gap:26px;flex-wrap:wrap}
-.f-links a,.f-links button{font-size:.88rem;color:var(--on-navy-2);transition:color .25s}
-.f-links a:hover,.f-links button:hover{color:var(--on-navy)}
-.f-bot{border-top:1px solid rgba(246,247,244,.13);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.f-cp{font-size:.8rem;color:var(--on-navy-3)}
+.f-links a,.f-links button{font-size:.9rem;font-weight:400;text-decoration:underline;text-decoration-color:var(--navy);
+  text-underline-offset:5px;text-decoration-thickness:2px;transition:text-decoration-color .25s}
+.f-links a:hover,.f-links button:hover{text-decoration-color:var(--teal)}
+.f-bot{border-top:1px solid var(--off);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.f-cp{font-size:.82rem;font-weight:300}
 
 /* ========================= MODAL ========================= */
-.ov{
-  position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;
-  background:rgba(23,33,43,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-.ov.show{display:flex;animation:fade .3s var(--ease)}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+.ov{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:var(--navy)}
+.ov.show{display:flex}
 .modal{
-  position:relative;width:100%;max-width:560px;max-height:84vh;overflow-y:auto;padding:40px;
-  border-radius:var(--r-l);background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(246,247,244,.92));
-  border:1px solid var(--glass-brd);box-shadow:0 40px 90px -30px rgba(23,33,43,.55);
-  animation:rise .4s var(--ease);
+  position:relative;width:100%;max-width:560px;max-height:86vh;overflow-y:auto;padding:40px;
+  border-radius:var(--r-l);background:var(--off);
 }
-@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.mcl{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;color:var(--ink-2);
-  border:1px solid rgba(23,33,43,.12);background:rgba(255,255,255,.7);transition:all .25s}
-.mcl:hover{color:var(--navy);border-color:var(--teal);background:#fff}
-.modal h2{font-size:1.35rem;margin-bottom:6px}
-.msub{font-size:.82rem;color:var(--ink-3);margin-bottom:24px}
-.legal h3{font-size:.95rem;font-weight:700;margin:20px 0 6px;color:var(--navy)}
+.mcl{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;border:var(--line);transition:background .2s,color .2s}
+.mcl:hover{background:var(--navy);color:var(--off)}
+.modal h2{font-size:1.4rem;margin-bottom:6px}
+.msub{font-size:.85rem;margin-bottom:24px}
+.legal h3{font-size:.95rem;font-weight:700;margin:20px 0 6px}
 .legal h3:first-child{margin-top:0}
-.legal p{font-size:.88rem;color:var(--ink-2);line-height:1.72}
-.legal a{color:var(--navy);font-weight:600;text-decoration:underline;
-  text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
-
-/* ========================= REVEAL ========================= */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
+.legal p{font-size:.9rem;line-height:1.72}
+.legal a{font-weight:600;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
   .mark::after{transform:scaleX(1)}
-  .logo .wv path{stroke-dashoffset:0}
 }
 </style>
 <script type="application/ld+json">
@@ -467,7 +298,7 @@ footer::before{
       "image": "https://flow-werk.de/og-image.png",
       "email": "info@flow-werk.de",
       "slogan": "Apps. Tools. Alles im Flow.",
-      "description": "flowWerk entwickelt schlanke, lokale Apps und Tools für kleine Teams und Selbstständige – ohne Cloud-Zwang und ohne Abo.",
+      "description": "flowWerk ist die Entwicklungsschmiede aus Oberboihingen und entwickelt praxisnahe Apps und Tools für kleine Teams und Selbstständige.",
       "founder": { "@type": "Person", "name": "Florian Haußmann" },
       "sameAs": ["https://www.instagram.com/flowwerk_software/"],
       "address": {
@@ -507,11 +338,7 @@ footer::before{
 <nav class="nav" id="nav">
   <div class="nav-i">
     <a href="#top" class="logo" aria-label="flowWerk – Startseite">
-      <svg class="wv" width="32" height="16" viewBox="3 -10 126 62" aria-hidden="true">
-        <path pathLength="100" d="M4 12 C 16 12, 20 44, 32 44 C 44 44, 46 22, 58 22" fill="none" stroke="#17212B" stroke-width="14" stroke-linecap="butt"/>
-        <path pathLength="100" d="M58 22 C 70 22, 72 44, 84 44 C 100 44, 106 8, 124 -4" fill="none" stroke="#19B8A6" stroke-width="14" stroke-linecap="butt"/>
-      </svg>
-      <span class="logo-text"><b>flow</b><span>Werk</span></span>
+      <img src="logos/flowWerk_logo-horizontal_farbig.svg" alt="flowWerk" width="159" height="26">
     </a>
     <ul class="nav-links">
       <li><a href="#produkte">Produkte</a></li>
@@ -525,99 +352,79 @@ footer::before{
 
 <!-- ============================ HERO ============================ -->
 <header class="hero" id="top">
-  <div class="ambient" aria-hidden="true">
-    <div class="blob b-teal"></div>
-    <div class="blob b-blue"></div>
-    <div class="blob b-amber"></div>
-  </div>
-
   <div class="c hero-in">
-    <div class="badge"><span class="dot"></span>Entwicklungsschmiede aus Oberboihingen</div>
-    <h1>Apps &amp; Tools,<br>die <span class="mark">im Flow</span> entstehen.</h1>
-    <p class="lead">flowWerk ist die Werkstatt hinter einer wachsenden Reihe schlanker,
-      lokaler Software für kleine Teams und Selbstständige &mdash; ohne Cloud-Zwang,
-      ohne Abo-Falle, ohne Schnickschnack.</p>
+    <div class="badge"><span class="dot"></span>Die Entwicklungsschmiede aus Oberboihingen</div>
+    <h1>Apps. Tools.<br>Alles <span class="mark">im Flow.</span></h1>
+    <p class="lead">flowWerk ist die Werkstatt hinter sumFlow, stafFlow, docFlow und packFlow &mdash;
+      praxisnahe Apps &amp; Tools für kleine Teams und Selbstständige.</p>
     <div class="btn-row">
       <a href="#produkte" class="btn btn-primary">
         Produkte ansehen
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
       </a>
       <a href="mailto:info@flow-werk.de" class="btn btn-ghost">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
         info@flow-werk.de
       </a>
-    </div>
-    <div class="trust">
-      <span>Lokal statt Cloud</span>
-      <span>Einmal zahlen</span>
-      <span>Mac &amp; Windows</span>
-      <span>Aus Baden-Württemberg</span>
     </div>
   </div>
 </header>
 
 <!-- ========================= PRODUKTE ========================= -->
-<section class="section s-products" id="produkte">
-  <div class="ambient" aria-hidden="true">
-    <div class="blob b-grid-l"></div>
-    <div class="blob b-grid-r"></div>
-    <div class="blob b-violet"></div>
-  </div>
+<section class="section" id="produkte">
   <div class="c">
-    <div class="s-head rv">
+    <div class="s-head">
       <div class="eyebrow">Unsere Tools</div>
       <h2>Vier Werkzeuge,<br>ein Prinzip</h2>
       <p>Jedes Produkt löst genau ein Problem &mdash; gründlich, lokal und ohne Ballast.</p>
     </div>
 
-    <div class="grid">
-
-      <a href="sumflow.html" class="card is-link rv" style="--accent:#3B82F6;--accent-rgb:59,130,246;--accent-ink:#2563EB" aria-label="sumFlow – zur Produktseite">
-        <div class="tile">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="24" width="8" height="14" fill="#F6F7F4"/><rect x="16" y="15" width="8" height="23" fill="#F6F7F4"/><rect x="28" y="5" width="8" height="33" fill="#F6F7F4"/></svg>
-        </div>
-        <div class="p-name"><b>sum</b><span>Flow</span></div>
-        <p class="p-desc">Buchhaltung für Kleingewerbe &mdash; Rechnungen, Angebote, Mahnwesen,
+    <a href="sumflow.html" class="feature" aria-label="sumFlow – zur Produktseite">
+      <div class="feature-logo">
+        <img src="logos/sumFlow_logo_farbig.svg" alt="sumFlow" width="207" height="118">
+        <span class="claim">Buchhaltung. Einfach. Im Flow.</span>
+      </div>
+      <div class="feature-txt">
+        <p>Buchhaltung für Kleingewerbe &mdash; Rechnungen, Angebote, Mahnwesen,
           EÜR-Export und Belegscan per Smartphone. Vollständig lokal, kein Abo.</p>
-        <span class="pill live"><span class="dot"></span>Verfügbar</span>
-        <span class="go">Zur Produktseite
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
-        </span>
-      </a>
-
-      <div class="card rv" style="--accent:#F59E0B;--accent-rgb:245,158,11">
-        <div class="tile">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="11" r="6" fill="#F6F7F4"/><circle cx="28" cy="11" r="6" fill="#F6F7F4"/><path d="M3 38 V30 C3 23 8 20 13 20 C18 20 23 23 23 30 V38 Z" fill="#F6F7F4"/><path d="M18 38 V30 C18 23 23 20 28 20 C33 20 38 23 38 30 V38 Z" fill="#F6F7F4"/><path d="M20.5 38 V30 C20.5 26 18.5 23.5 16.5 22" fill="none" stroke="#F59E0B" stroke-width="2"/></svg>
+        <ul class="facts">
+          <li>Lokal statt Cloud</li>
+          <li>Einmal zahlen</li>
+          <li>Mac &amp; Windows</li>
+        </ul>
+        <div class="feature-foot">
+          <span class="pill"><span class="dot"></span>Verfügbar</span>
+          <span class="go">Zur Produktseite
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
+          </span>
         </div>
-        <div class="p-name"><b>staf</b><span>Flow</span></div>
+      </div>
+    </a>
+
+    <div class="grid">
+      <div class="card">
+        <img src="logos/stafFlow_logo_farbig.svg" alt="stafFlow" width="148" height="84">
+        <span class="claim">Einsatzplanung. Teams. Im Flow.</span>
         <p class="p-desc">Einsatzplanung und Teamorganisation &mdash; individuell entwickelt
           und aktuell im Einsatz bei einem Partnerunternehmen.</p>
         <span class="pill">Individuallösung</span>
-        <span class="go" aria-hidden="true"></span>
       </div>
 
-      <div class="card rv" style="--accent:#22C55E;--accent-rgb:34,197,94">
-        <div class="tile">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 3 H26 V14 H37 V26 H26 V37 H14 V26 H3 V14 H14 Z" fill="#F6F7F4"/></svg>
-        </div>
-        <div class="p-name"><b>doc</b><span>Flow</span></div>
+      <div class="card">
+        <img src="logos/docFlow_logo_farbig.svg" alt="docFlow" width="148" height="84">
+        <span class="claim">Organisation. Einfach. Im Flow.</span>
         <p class="p-desc">Organisations- und Mitarbeiter-Tool für Arztpraxen &mdash; Dienstplanung,
           Urlaub, Zeiterfassung und Unterweisungen an einem Ort.</p>
         <span class="pill">Individuallösung</span>
-        <span class="go" aria-hidden="true"></span>
       </div>
 
-      <div class="card rv" style="--accent:#8B5CF6;--accent-rgb:139,92,246">
-        <div class="tile">
-          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L36 11 V29 L20 37 L4 29 V11 Z" fill="#F6F7F4"/><path d="M4 11 L20 19 L36 11 M20 19 V37" fill="none" stroke="#8B5CF6" stroke-width="2.2" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="p-name"><b>pack</b><span>Flow</span></div>
+      <div class="card">
+        <img src="logos/packFlow_logo_farbig.svg" alt="packFlow" width="148" height="84">
+        <span class="claim">Software. Deployment. Im Flow.</span>
         <p class="p-desc">Software paketieren und über MECM an Endgeräte verteilen &mdash;
           aktuell in Entwicklung.</p>
         <span class="pill">In Arbeit</span>
-        <span class="go" aria-hidden="true"></span>
       </div>
-
     </div>
   </div>
 </section>
@@ -625,7 +432,7 @@ footer::before{
 <!-- ========================= WEBSITES ========================= -->
 <section class="section svc" id="websites">
   <div class="c">
-    <a href="websites.html" class="svc-card rv" aria-label="Websites – mehr erfahren">
+    <a href="websites.html" class="svc-card" aria-label="Websites – mehr erfahren">
       <div>
         <div class="eyebrow">Dienstleistung</div>
         <h2>Außerdem: Websites<br>für kleine Betriebe</h2>
@@ -633,20 +440,20 @@ footer::before{
           Seiten für Handwerk, Praxen, Vereine und Kleingewerbe. Ohne Baukasten und ohne
           Technik, die jeden Monat gewartet werden will. Diese Seite hier ist genau so gebaut.</p>
         <span class="svc-go">Was dazugehört
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
         </span>
       </div>
       <ul class="svc-list">
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.4"/><path d="M2.5 9h19"/><path d="M6 13h6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.4"/><path d="M2.5 9h19"/><path d="M6 13h6"/></svg>
           Neue Website
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 10A8.5 8.5 0 0 0 5.6 6.2"/><path d="M3.5 14a8.5 8.5 0 0 0 14.9 3.8"/><path d="M20.5 3.5V10h-6.5"/><path d="M3.5 20.5V14H10"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 10A8.5 8.5 0 0 0 5.6 6.2"/><path d="M3.5 14a8.5 8.5 0 0 0 14.9 3.8"/><path d="M20.5 3.5V10h-6.5"/><path d="M3.5 20.5V14H10"/></svg>
           Bestehende Seite überarbeiten
         </li>
         <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
           Pflege und Betreuung
         </li>
       </ul>
@@ -655,10 +462,10 @@ footer::before{
 </section>
 
 <!-- ========================= MARKE ========================= -->
-<section class="brand" id="marke">
+<section class="brand on-navy" id="marke">
   <div class="c">
     <div class="brand-grid">
-      <div class="rv">
+      <div>
         <div class="eyebrow">Wofür wir stehen</div>
         <h2>Ideen.<br>Prozesse.<br>Menschen.<br>Im Flow.</h2>
         <div class="rule"></div>
@@ -666,24 +473,24 @@ footer::before{
           Wir entwickeln praxisnahe Apps &amp; Tools für kleine Teams und Selbstständige &mdash;
           effizient, zuverlässig und mit einem klaren Ziel: mehr Flow im Arbeitsalltag.</p>
       </div>
-      <div class="values rv">
+      <div class="values">
         <div class="value">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#19B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
           <h3>Praxisnah</h3>
           <p>Lösungen aus der Realität &mdash; für die Realität.</p>
         </div>
         <div class="value">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#19B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="2.8"/><circle cx="15.5" cy="8" r="2.8"/><path d="M3.5 19v-1.5c0-2.6 2.2-4.5 5-4.5s5 1.9 5 4.5V19"/><path d="M14 13.1c.5-.1 1-.1 1.5-.1 2.8 0 5 1.9 5 4.5V19"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="2.8"/><circle cx="15.5" cy="8" r="2.8"/><path d="M3.5 19v-1.5c0-2.6 2.2-4.5 5-4.5s5 1.9 5 4.5V19"/><path d="M14 13.1c.5-.1 1-.1 1.5-.1 2.8 0 5 1.9 5 4.5V19"/></svg>
           <h3>Menschlich</h3>
           <p>Software, die zu Menschen passt.</p>
         </div>
         <div class="value">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#19B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
           <h3>Zuverlässig</h3>
           <p>Stabil, sicher und langfristig gedacht.</p>
         </div>
         <div class="value">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#19B8A6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
           <h3>Zukunftsorientiert</h3>
           <p>Heute lösen. Morgen weiterdenken.</p>
         </div>
@@ -694,18 +501,15 @@ footer::before{
 
 <!-- ========================= KONTAKT ========================= -->
 <section class="contact" id="kontakt">
-  <div class="ambient" aria-hidden="true">
-    <div class="blob b-teal" style="top:-200px;left:-120px;right:auto"></div>
-  </div>
   <div class="c">
-    <div class="contact-card rv">
+    <div class="contact-card">
       <div class="eyebrow">Kontakt</div>
       <h2>Eine Idee, die in den Flow soll?</h2>
       <p>Ob ein fertiges Tool aus unserem Portfolio oder eine Individuallösung für
         euren Arbeitsablauf &mdash; schreib uns einfach, wir melden uns.</p>
       <div class="btn-row">
         <a href="mailto:info@flow-werk.de" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
           info@flow-werk.de
         </a>
       </div>
@@ -714,16 +518,12 @@ footer::before{
 </section>
 
 <!-- ========================= FOOTER ========================= -->
-<footer>
+<footer class="on-navy">
   <div class="c">
     <div class="f-top">
       <div class="f-brand">
-        <a href="#top" class="logo">
-          <svg width="28" height="14" viewBox="3 -10 126 62" aria-hidden="true">
-            <path d="M4 12 C 16 12, 20 44, 32 44 C 44 44, 46 22, 58 22" fill="none" stroke="#F6F7F4" stroke-width="14" stroke-linecap="butt"/>
-            <path d="M58 22 C 70 22, 72 44, 84 44 C 100 44, 106 8, 124 -4" fill="none" stroke="#19B8A6" stroke-width="14" stroke-linecap="butt"/>
-          </svg>
-          <span class="logo-text"><b>flow</b><span>Werk</span></span>
+        <a href="#top" class="logo" aria-label="flowWerk – nach oben">
+          <img src="logos/flowWerk_logo-horizontal_negativ.svg" alt="flowWerk" width="159" height="26">
         </a>
         <p class="f-tag">Apps. Tools. Alles im Flow.</p>
       </div>
@@ -770,53 +570,20 @@ footer::before{
   /* Jahr */
   document.getElementById('fyear').textContent = new Date().getFullYear();
 
-  /* Nav-Zustand beim Scrollen */
+  /* Trennlinie unter der Navigation erst beim Scrollen */
   var nav = document.getElementById('nav');
   var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 12); };
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* Scroll-Reveal */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:.12, rootMargin:'0px 0px -60px'});
-  document.querySelectorAll('.rv').forEach(function(el, i){
-    el.style.transitionDelay = (Math.min(i,6) * 70) + 'ms';
-    io.observe(el);
-  });
-
-  /* Karten: Lichtreflex + sanfte 3D-Neigung */
-  if(!reduce && window.matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.card.is-link').forEach(function(card){
-      var raf = null, rect = null;
-      card.addEventListener('pointerenter', function(){ rect = card.getBoundingClientRect(); });
-      card.addEventListener('pointermove', function(ev){
-        if(!rect) rect = card.getBoundingClientRect();
-        if(raf) return;
-        raf = requestAnimationFrame(function(){
-          raf = null;
-          var x = ev.clientX - rect.left, y = ev.clientY - rect.top;
-          var px = x / rect.width - .5, py = y / rect.height - .5;
-          card.style.setProperty('--mx', x + 'px');
-          card.style.setProperty('--my', y + 'px');
-          card.style.transform =
-            'translateY(-8px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 5).toFixed(2) + 'deg)';
-        });
-      });
-      card.addEventListener('pointerleave', function(){
-        rect = null;
-        card.style.transform = '';
-      });
-    });
-  }
-
-  /* Sanftes Scrollen für Anker */
+  /* Anker: Navigation ist sticky, darum ihre Höhe abziehen */
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
       var t = document.querySelector(a.getAttribute('href'));
-      if(t){ e.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+      if(!t) return;
+      e.preventDefault();
+      var y = a.getAttribute('href') === '#top' ? 0 : t.getBoundingClientRect().top + window.scrollY - nav.offsetHeight;
+      window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'});
     });
   });
 })();
