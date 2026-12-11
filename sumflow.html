@@ -45,17 +45,17 @@
 :root{
   /* Marke */
   --navy:#17212B; --off:#F6F7F4;
-  --teal:#19B8A6; --teal-deep:#0F8C7E;
+  --teal:#19B8A6; --teal-deep:#0A7569;
   --blue:#3B82F6; --blue-deep:#2563EB; --blue-rgb:59,130,246;
   --red:#DC4C5C; --green:#22C55E;
 
   /* Text */
   --ink:#17212B;
-  --ink-2:rgba(23,33,43,.66);
-  --ink-3:rgba(23,33,43,.44);
+  --ink-2:rgba(23,33,43,.74);
+  --ink-3:rgba(23,33,43,.64);
   --on-navy:#F6F7F4;
   --on-navy-2:rgba(246,247,244,.68);
-  --on-navy-3:rgba(246,247,244,.44);
+  --on-navy-3:rgba(246,247,244,.55);
 
   /* Glas */
   --glass:linear-gradient(150deg,rgba(255,255,255,.76),rgba(255,255,255,.46));
@@ -76,8 +76,8 @@
 
   /* Kompatibilität mit Inline-Styles im Markup */
   --s1:rgba(255,255,255,.8); --s2:rgba(255,255,255,.55);
-  --t1:#17212B; --t2:rgba(23,33,43,.66); --t3:rgba(23,33,43,.44);
-  --blue2:#2563EB; --teal2:#0F8C7E;
+  --t1:#17212B; --t2:rgba(23,33,43,.74); --t3:rgba(23,33,43,.64);
+  --blue2:#2563EB; --teal2:#0A7569;
   --border:rgba(23,33,43,.14); --border2:rgba(23,33,43,.09);
 
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -291,6 +291,7 @@ h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-sp
 .bc h3{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:-.015em}
 .bc p{font-size:.91rem;color:var(--ink-2);line-height:1.7}
 .bc1lay{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:start}
+@media(max-width:640px){.bc1lay{grid-template-columns:1fr;gap:20px}}
 .bc1mini{
   min-width:190px;padding:14px;border-radius:14px;
   background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.65));
@@ -841,7 +842,7 @@ function ckProceed(){
           <path d="M58 22 C 70 22, 72 44, 84 44 C 100 44, 106 8, 124 -4" fill="none" stroke="#3B82F6" stroke-width="14" stroke-linecap="butt"/>
         </svg>
         <div class="logo-text"><b>sum</b>Flow</div>
-      </a><p class="ftag">Lokale Buchhaltungssoftware f&uuml;r Kleingewerbe und Freiberufler.</p><p style="font-size:.78rem;color:rgba(246,247,244,.44);margin-top:14px;line-height:1.8">Ein Produkt von <strong style="color:rgba(246,247,244,.78)">flowWerk</strong><br>Auch von flowWerk: <a href="#" style="color:#7FB0FA" title="Personalplanung als Web-App">stafFlow</a> &ndash; Dienstplanung f&uuml;r Teams</p></div>
+      </a><p class="ftag">Lokale Buchhaltungssoftware f&uuml;r Kleingewerbe und Freiberufler.</p><p style="font-size:.78rem;color:var(--on-navy-3);margin-top:14px;line-height:1.8">Ein Produkt von <strong style="color:rgba(246,247,244,.78)">flowWerk</strong><br>Auch von flowWerk: <a href="index.html#produkte" style="color:#7FB0FA;text-decoration:underline;text-underline-offset:2px" title="Personalplanung als Web-App">stafFlow</a> &ndash; Dienstplanung f&uuml;r Teams</p></div>
       <div class="fcol"><h4>Produkt</h4><ul><li><a href="#features">Funktionen</a></li><li><a href="#download">Download</a></li><li><a href="#pricing">Preise</a></li><li><a href="#" class="cl-link">Changelog</a></li></ul></div>
       <div class="fcol"><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#" id="fmail">E-Mail schreiben</a></li></ul></div>
       <div class="fcol"><h4>Rechtliches</h4><ul><li><button onclick="om('ovi')">Impressum</button></li><li><a href="datenschutz.html">Datenschutz</a></li><li><button onclick="om('ova')">AGB</button></li><li><button onclick="om('ovw')">Widerruf</button></li><li><button onclick="om('oveula')">EULA</button></li></ul></div>
@@ -904,7 +905,7 @@ function ckProceed(){
              background:rgba(23,33,43,.16);color:rgba(23,33,43,.46);transition:all .3s">
       Kostenpflichtig bestellen (69 &euro;) &#8594;
     </button>
-    <p style="font-size:.75rem;color:rgba(23,33,43,.46);margin-top:10px;text-align:center;line-height:1.8">
+    <p style="font-size:.75rem;color:var(--ink-3);margin-top:10px;text-align:center;line-height:1.8">
       Sichere Zahlung &uuml;ber Stripe (Kreditkarte, SEPA) &middot; Rechnung inklusive<br>
       Lizenzschl&uuml;ssel per E-Mail &middot; In der Regel innerhalb weniger Stunden
     </p>

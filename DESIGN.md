@@ -30,7 +30,7 @@ Spielzeug.
 | `--navy` | `#17212B` | Text, Primärbuttons, dunkle Markensektion, Logo |
 | `--navy-soft` | `#1F2C39` | Navy-Variante für Verläufe |
 | `--teal` | `#19B8A6` | Markenakzent: Punkte, Linien, Markierungen, Fokusring, Akzent auf Navy |
-| `--teal-deep` | `#0F8C7E` | Teal als Text- und Iconfarbe auf hellem Grund (Eyebrows, Links) |
+| `--teal-deep` | `#0A7569` | Teal als Text- und Iconfarbe auf hellem Grund (Eyebrows, Links) |
 
 Navy-Flächen bekommen einen leichten Verlauf:
 `linear-gradient(165deg,#1B2735,var(--navy) 58%)`; Primärbuttons
@@ -58,15 +58,16 @@ Mahnungen im Mock-UI).
 | Token | Wert | Kontrast auf `--off` | Einsatz |
 |---|---|---|---|
 | `--ink` | `#17212B` | 15,2 : 1 | Überschriften, betonter Text |
-| `--ink-2` | Navy 66 % | 5,1 : 1 | Fließtext, Leads |
-| `--ink-3` | Navy 44 % | **2,7 : 1** | Nur dekorativ / große Schrift (siehe unten) |
+| `--ink-2` | Navy 74 % | 6,5 : 1 | Fließtext, Leads |
+| `--ink-3` | Navy 64 % | 4,8 : 1 | Nebentexte, Trust-Zeile, graue Pills |
 | `--on-navy` | `#F6F7F4` | – | Text auf Navy |
 | `--on-navy-2` | Off-White 68 % | 7,7 : 1 auf Navy | Fließtext auf Navy |
-| `--on-navy-3` | Off-White 44 % | 4,0 : 1 auf Navy | Nebeninfos auf Navy |
+| `--on-navy-3` | Off-White 55 % | 5,5 : 1 auf Navy | Nebeninfos auf Navy |
 
 Akzentfarben als Text auf `--off`: `--teal` 2,3 : 1 (nie für Text),
-`--teal-deep` 3,9 : 1 (nur fett und ab ca. 18 px oder als Ergänzung zu
-anderem Signal), `--blue-deep` 4,8 : 1 (ok). Teal auf Navy: 6,6 : 1.
+`--teal-deep` 5,2 : 1, `--blue-deep` 4,8 : 1. Teal auf Navy: 6,6 : 1.
+Regel: Jede Textfarbe erreicht mindestens 4,5 : 1 auf ihrem Grund; kein
+Grau unterhalb von `--ink-3`.
 
 ### Hintergrundlicht
 
@@ -215,9 +216,8 @@ Festgehalten, nicht behoben.
 2. **Nicht ans System angeschlossen:** `404.html` und
    `datenschutz*.html` haben kein `:root` und keine Tokens; `links.html`
    setzt Schriftgrößen in px (12–17 px) statt rem.
-3. **Kontrast:** `--ink-3` (2,7 : 1) wird für echte Information genutzt
-   (Trust-Zeile, graue Pills, Nebentexte) und `--teal-deep` (3,9 : 1) für
-   kleine Eyebrows. Beides liegt unter WCAG AA für normalen Text.
+3. ~~Kontrast unter WCAG AA~~ – behoben am 2026-12-11 (Tokens angehoben,
+   hart codierte Grautöne auf Datenschutz- und Changelog-Seite ersetzt).
 4. **Viele Zwischengrößen:** `sumflow.html` allein nutzt über 30
    verschiedene `font-size`-Werte zwischen .71 und 1.3 rem; eine feste
    Stufenleiter fehlt.

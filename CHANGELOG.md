@@ -8,6 +8,14 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ## 2026-12-11
 
+- Kontrast auf WCAG AA gebracht: `--ink-2` 66 → 74 %, `--ink-3` 44 → 64 %,
+  `--on-navy-3` 44 → 55 %, `--teal-deep` `#0F8C7E` → `#0A7569` (alle
+  gestalteten Seiten); hart codierte Grautöne in `changelog.html`,
+  `sumflow.html` und den Datenschutzseiten ersetzt
+- `sumflow.html`: Dashboard-Kachel unter 640 px einspaltig (Text lief auf dem
+  Handy in eine schmale Spalte); Footer-Link „stafFlow“ zeigt auf
+  `index.html#produkte` statt ins Leere und ist unterstrichen
+- `PRODUCT.md` und `DESIGN.md` angelegt (nicht hochladen)
 - GitHub Pages abgeschaltet; die Website wird ausschließlich bei netcup
   (manueller Upload) betrieben
 - Interne Umzugsnotiz `netcup-umzug.md` aus dem Repository entfernt
