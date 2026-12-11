@@ -441,6 +441,8 @@ h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-sp
 .pamt{font-size:3.3rem;font-weight:800;color:var(--navy);letter-spacing:-.045em;line-height:1;margin-bottom:4px}
 .pamt sup{font-size:1.3rem;vertical-align:top;margin-top:.6rem;font-weight:700;color:var(--ink-3)}
 .pper{font-size:.82rem;color:var(--ink-3);margin-bottom:28px}
+.psoon{font-size:.88rem;line-height:1.6;color:var(--ink-2);margin:-10px 0 18px;padding:12px 14px;border-radius:12px;background:rgba(var(--blue-rgb),.07);border:1px solid rgba(var(--blue-rgb),.18)}
+.psoon b{color:var(--navy);font-weight:700}
 .pbtn{
   display:block;width:100%;padding:14px;border-radius:14px;border:none;text-align:center;
   font-family:var(--font);font-size:.95rem;font-weight:700;cursor:pointer;
@@ -967,13 +969,14 @@ if(SALES_ENABLED){
   document.getElementById('buybtn').onclick=function(e){e.preventDefault();om('ock')};
   document.getElementById('buybtn').style.cursor='pointer';
 }else{
+  // Bis zum Verkaufsstart: ehrlicher Hinweis statt deaktiviertem Button
   var bb=document.getElementById('buybtn');
-  bb.removeAttribute('href');
-  bb.textContent='Aktuell nicht verfügbar';
-  bb.style.pointerEvents='none';
-  bb.style.opacity='.5';
-  bb.style.cursor='default';
-  bb.onclick=function(e){e.preventDefault()};
+  var ps=document.createElement('p');
+  ps.className='psoon';
+  ps.innerHTML='<b>Kauf startet in Kürze.</b> Bis dahin kannst du sumFlow kostenlos und ohne Zeitlimit testen. Deine Daten bleiben beim Kauf erhalten.';
+  bb.parentNode.insertBefore(ps,bb);
+  bb.href='#download';
+  bb.textContent='Kostenlos testen';
 }
 window._stripeUrl='https://buy.stripe.com/28E28t3xE727eB6gCUfQI00';
 document.getElementById('fmail').href='mailto:'+V.mail;

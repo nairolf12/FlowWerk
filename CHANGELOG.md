@@ -16,6 +16,10 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
   Handy in eine schmale Spalte); Footer-Link „stafFlow“ zeigt auf
   `index.html#produkte` statt ins Leere und ist unterstrichen
 - `PRODUCT.md` und `DESIGN.md` angelegt (nicht hochladen)
+- `sumflow.html`, Preiskarte Einzellizenz: Solange `SALES_ENABLED=false`,
+  zeigt sie statt des ausgegrauten „Aktuell nicht verfügbar“ den Hinweis
+  „Kauf startet in Kürze …“ und einen aktiven Button „Kostenlos testen“
+  (→ `#download`). Mit `true` erscheint wieder der Kaufen-Button.
 - GitHub Pages abgeschaltet; die Website wird ausschließlich bei netcup
   (manueller Upload) betrieben
 - Interne Umzugsnotiz `netcup-umzug.md` aus dem Repository entfernt
