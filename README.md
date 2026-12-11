@@ -1,39 +1,60 @@
 # flowWerk · Website
 
-Statische Website für sumFlow – gehostet via GitHub Pages unter flow-werk.de
+Statische Website von flowWerk unter [flow-werk.de](https://flow-werk.de):
+Dachmarke, Produkte (u. a. sumFlow mit Downloads) und Website-Dienstleistung.
+Reines HTML/CSS/JavaScript ohne Build, Schrift lokal eingebunden, kein Tracking.
+
+## Hosting und Veröffentlichung
+Die Website liegt bei **netcup Webhosting**. Veröffentlicht wird **manuell**:
+geänderte Dateien per SFTP oder über den Dateimanager in den Webroot hochladen.
+
+- `git push` veröffentlicht **nicht**. GitHub Pages ist abgeschaltet.
+- Nicht hochladen: `README.md`, `CHANGELOG.md` und alles, was mit `.git` beginnt.
+- Nach dem Upload prüfen: Startseite, geänderte Seiten, Downloads, 404-Seite.
 
 ## Dateien
 ```
-index.html              ← Startseite flowWerk
-sumflow.html            ← Produktseite sumFlow (finflow.html leitet hierher)
-beispiele/              ← Beispiel-PDFs als Bilder für sumflow.html
-changelog.html          ← Versionshistorie (gestylt)
-datenschutz.html        ← Datenschutzerklärung
-404.html                ← Fehlerseite
-favicon.svg             ← Browser-Icon
-og-image.png            ← Social-Media-Vorschaubild
-robots.txt              ← Crawler-Steuerung
-sitemap.xml             ← SEO-Sitemap
-CNAME                   ← flow-werk.de
-CHANGELOG.md            ← Website-Changelog (nicht der Produkt-Changelog)
-downloads/              ← Installer
+index.html                 ← Startseite flowWerk
+sumflow.html               ← Produktseite sumFlow (finflow.html leitet hierher)
+websites.html              ← Website-Dienstleistung
+links.html                 ← Linkseite
+changelog.html             ← Versionshistorie sumFlow (gestylt)
+datenschutz.html           ← Datenschutzerklärung sumFlow
+datenschutz-flowwerk.html  ← Datenschutzerklärung flowWerk
+404.html                   ← Fehlerseite (absolute Pfade)
+.htaccess                  ← HTTPS/Weiterleitungen, Caching, Sicherheits-Header
+beispiele/                 ← Beispiel-PDFs als Bilder für sumflow.html
+downloads/                 ← Installer (versionsnummeriert)
+fonts/                     ← Manrope (WOFF2, lokal) inkl. Lizenz
+favicon.svg, logo-512.png, og-image.png, screenshot-*.png
+robots.txt, sitemap.xml    ← Crawler-Steuerung und SEO
+CHANGELOG.md               ← Website-Changelog (nicht der Produkt-Changelog)
 ```
 
-## Neue Version veröffentlichen
-1. Installer nach `downloads/` hochladen, dabei mit Versionsnummer benennen:
+## Neue sumFlow-Version veröffentlichen
+1. Installer nach `downloads/` legen, mit Versionsnummer benannt:
    `sumFlow-Installer-X.Y.Z.dmg` und `sumFlow-Setup-X.Y.Z.exe`
-   (die Build-Skripte erzeugen sie ohne Nummer). Alte Installer löschen
-2. In `sumflow.html` den `V`-Block anpassen (v, date, dlMac, dlWin) **und**
-   `softwareVersion` / `datePublished` im JSON-LD
+   (die Build-Skripte erzeugen sie ohne Nummer).
+   Ob alte Installer entfernt werden, wird jeweils entschieden – nicht
+   automatisch löschen.
+2. In `sumflow.html` den `V`-Block anpassen (`v`, `date`, `dlMac`, `dlWin`)
+   **und** `softwareVersion` / `datePublished` im JSON-LD.
 3. `changelog.html` ergänzen (Text wortgleich aus der `CHANGELOG.md` des
-   App-Projekts), Badge „Aktuelle Version" auf den neuen Eintrag verschieben
-4. `lastmod` in `sitemap.xml` für die geänderten Seiten setzen
-5. Committen → GitHub Pages deployt automatisch
+   App-Projekts), Badge „Aktuelle Version“ auf den neuen Eintrag verschieben.
+4. `lastmod` in `sitemap.xml` für die geänderten Seiten setzen.
+5. Committen und pushen (Versionierung), dann die geänderten Dateien und
+   neuen Installer manuell hochladen.
 
-## Sales Button aktivieren/deaktivieren
-1. In `sumflow.html`: `const SALES_ENABLED=false;` auf `true` setzen
-2. Im JSON-LD `availability` von `OutOfStock` auf `InStock` ändern
-3. Committen
+Niemals interne Werkzeuge oder Schlüsseldateien in `downloads/` ablegen.
+
+## Kauf-Button aktivieren/deaktivieren
+1. In `sumflow.html`: `const SALES_ENABLED=false;` auf `true` setzen.
+2. Im JSON-LD `availability` von `OutOfStock` auf `InStock` ändern.
+3. Committen und `sumflow.html` hochladen.
+
+## Hinweis
+Dieses Repository ist öffentlich. Keine Zugangsdaten, internen
+Infrastrukturdetails oder Kundendaten ablegen.
 
 ## Kontakt
 info@flow-werk.de · flow-werk.de · flowWerk · Florian Haußmann

@@ -6,6 +6,15 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ---
 
+## 2026-12-11
+
+- GitHub Pages abgeschaltet; die Website wird ausschließlich bei netcup
+  (manueller Upload) betrieben
+- Interne Umzugsnotiz `netcup-umzug.md` aus dem Repository entfernt
+- `README.md` auf den aktuellen Veröffentlichungsablauf gebracht (manueller
+  Upload statt GitHub Pages, vollständige Dateiliste, alte Installer nicht
+  automatisch löschen)
+
 ## 2026-11-23
 
 - **sumFlow 3.8.0** auf der Produktseite: Versionsangaben, Download-Links
