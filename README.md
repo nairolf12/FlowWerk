@@ -9,7 +9,7 @@ Die Website liegt bei **netcup Webhosting**. Veröffentlicht wird **manuell**:
 geänderte Dateien per SFTP oder über den Dateimanager in den Webroot hochladen.
 
 - `git push` veröffentlicht **nicht**. GitHub Pages ist abgeschaltet.
-- Nicht hochladen: `README.md`, `CHANGELOG.md`, `PRODUCT.md` und alles, was mit `.git` beginnt.
+- Nicht hochladen: `README.md`, `CHANGELOG.md`, `PRODUCT.md`, `DESIGN.md` und alles, was mit `.git` beginnt.
 - Nach dem Upload prüfen: Startseite, geänderte Seiten, Downloads, 404-Seite.
 
 ## Dateien
@@ -30,6 +30,7 @@ favicon.svg, logo-512.png, og-image.png, screenshot-*.png
 robots.txt, sitemap.xml    ← Crawler-Steuerung und SEO
 CHANGELOG.md               ← Website-Changelog (nicht der Produkt-Changelog)
 PRODUCT.md                 ← Produktkontext für Gestaltung und Texte (intern)
+DESIGN.md                  ← Visuelles System: Tokens, Typo, Komponenten (intern)
 ```
 
 ## Neue sumFlow-Version veröffentlichen
