@@ -577,6 +577,7 @@ section#pdfs{border-top:1px solid rgba(23,33,43,.07)}
 section#pdfs::before{content:"";position:absolute;width:680px;height:680px;border-radius:50%;pointer-events:none;filter:blur(100px);opacity:.75;background:radial-gradient(circle,rgba(59,130,246,.16),transparent 66%);top:10%;left:-14%}
 .pdfg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;z-index:3}
 .pdfc{margin:0}
+picture{display:block}
 .pdfc img{
   width:100%;height:auto;display:block;border-radius:6px;background:#fff;
   border:1px solid rgba(23,33,43,.08);
@@ -731,7 +732,7 @@ function ckProceed(){
     <div class="mscene" id="ms">
       <div class="mcard" id="mc">
         <div class="mbar"><span class="mdot" style="background:#FF5F57"></span><span class="mdot" style="background:#FFBD2E"></span><span class="mdot" style="background:#28C840"></span><span class="mtitle">sumFlow &mdash; Dashboard</span></div>
-        <img src="screenshot-dashboard.png" width="1600" height="971" alt="sumFlow Dashboard &ndash; Übersicht über offene Rechnungen, Umsatz und letzte Aktivitäten" style="width:100%;display:block;border-bottom-left-radius:14px;border-bottom-right-radius:14px"/>
+        <picture><source media="(max-width:1024px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/webp" srcset="screenshot-dashboard-800.webp 800w, screenshot-dashboard-1200.webp 1200w, screenshot-dashboard-1600.webp 1600w" sizes="555px"><img fetchpriority="high" src="screenshot-dashboard.png" width="1600" height="971" alt="sumFlow Dashboard &ndash; Übersicht über offene Rechnungen, Umsatz und letzte Aktivitäten" style="width:100%;height:auto;display:block;border-bottom-left-radius:14px;border-bottom-right-radius:14px"/></picture>
       </div>
     </div>
   </div>
@@ -789,7 +790,7 @@ function ckProceed(){
     <div class="ps">
       <div class="inv-prev r">
         <div class="ibar"><span class="mdot" style="background:#FF5F57"></span><span class="mdot" style="background:#FFBD2E"></span><span class="mdot" style="background:#28C840"></span><span class="ibt">sumFlow &mdash; Belege &amp; E-Rechnungen</span></div>
-        <img src="screenshot-belege.png" width="1600" height="889" loading="lazy" alt="sumFlow &ndash; Belege und E-Rechnungen: ein importierter PDF-Beleg, bei dem Datum, Kategorie, Beschreibung und Betrag automatisch erkannt wurden" style="width:100%;display:block"/>
+        <picture><source type="image/webp" srcset="screenshot-belege-800.webp 800w, screenshot-belege-1200.webp 1200w, screenshot-belege-1600.webp 1600w" sizes="(max-width:1024px) calc(100vw - 56px), 550px"><img src="screenshot-belege.png" width="1600" height="889" loading="lazy" alt="sumFlow &ndash; Belege und E-Rechnungen: ein importierter PDF-Beleg, bei dem Datum, Kategorie, Beschreibung und Betrag automatisch erkannt wurden" style="width:100%;height:auto;display:block"/></picture>
       </div>
       <div class="ptxt r r1">
         <div class="etag tc">Das Produkt</div>
@@ -810,10 +811,10 @@ function ckProceed(){
   <div class="c">
     <div class="sh r"><div class="etag bl">Neu in 3.8</div><h2>PDFs aus<br><span class="gt">einem Guss</span></h2><p class="ssub">Rechnung, Angebot, Mahnung und Lieferschein im selben klaren Layout: dein Logo, Absenderzeile &uuml;ber der Anschrift, Betr&auml;ge rechtsb&uuml;ndig, Bankverbindung direkt beim Zahlungshinweis und eine vollst&auml;ndige Fu&szlig;zeile mit Steuernummer.</p></div>
     <div class="pdfg">
-      <figure class="pdfc r"><img src="beispiele/beispiel-rechnung.png" width="800" height="1131" loading="lazy" alt="Beispielrechnung aus sumFlow mit Musterdaten: Positionstabelle, Rechnungsbetrag, Hinweis nach &sect;19 UStG und Bankverbindung"><figcaption>Rechnung</figcaption></figure>
-      <figure class="pdfc r r1"><img src="beispiele/beispiel-angebot.png" width="800" height="1131" loading="lazy" alt="Beispielangebot aus sumFlow mit Musterdaten und G&uuml;ltigkeitsdatum"><figcaption>Angebot</figcaption></figure>
-      <figure class="pdfc r r2"><img src="beispiele/beispiel-mahnung.png" width="800" height="1131" loading="lazy" alt="Beispiel f&uuml;r eine 1. Mahnung aus sumFlow mit Musterdaten, Mahngeb&uuml;hr und Gesamtbetrag"><figcaption>Mahnung</figcaption></figure>
-      <figure class="pdfc r r3"><img src="beispiele/beispiel-lieferschein.png" width="800" height="1131" loading="lazy" alt="Beispiel-Lieferschein aus sumFlow mit Musterdaten und K&auml;stchen zum Abhaken"><figcaption>Lieferschein</figcaption></figure>
+      <figure class="pdfc r"><picture><source type="image/webp" srcset="beispiele/beispiel-rechnung-400.webp 400w, beispiele/beispiel-rechnung-800.webp 800w" sizes="(max-width:1024px) 46vw, 280px"><img src="beispiele/beispiel-rechnung.png" width="800" height="1131" loading="lazy" alt="Beispielrechnung aus sumFlow mit Musterdaten: Positionstabelle, Rechnungsbetrag, Hinweis nach &sect;19 UStG und Bankverbindung"></picture><figcaption>Rechnung</figcaption></figure>
+      <figure class="pdfc r r1"><picture><source type="image/webp" srcset="beispiele/beispiel-angebot-400.webp 400w, beispiele/beispiel-angebot-800.webp 800w" sizes="(max-width:1024px) 46vw, 280px"><img src="beispiele/beispiel-angebot.png" width="800" height="1131" loading="lazy" alt="Beispielangebot aus sumFlow mit Musterdaten und G&uuml;ltigkeitsdatum"></picture><figcaption>Angebot</figcaption></figure>
+      <figure class="pdfc r r2"><picture><source type="image/webp" srcset="beispiele/beispiel-mahnung-400.webp 400w, beispiele/beispiel-mahnung-800.webp 800w" sizes="(max-width:1024px) 46vw, 280px"><img src="beispiele/beispiel-mahnung.png" width="800" height="1131" loading="lazy" alt="Beispiel f&uuml;r eine 1. Mahnung aus sumFlow mit Musterdaten, Mahngeb&uuml;hr und Gesamtbetrag"></picture><figcaption>Mahnung</figcaption></figure>
+      <figure class="pdfc r r3"><picture><source type="image/webp" srcset="beispiele/beispiel-lieferschein-400.webp 400w, beispiele/beispiel-lieferschein-800.webp 800w" sizes="(max-width:1024px) 46vw, 280px"><img src="beispiele/beispiel-lieferschein.png" width="800" height="1131" loading="lazy" alt="Beispiel-Lieferschein aus sumFlow mit Musterdaten und K&auml;stchen zum Abhaken"></picture><figcaption>Lieferschein</figcaption></figure>
     </div>
     <p class="pdfn r">Echte Ausgaben aus sumFlow&nbsp;3.8 mit Musterdaten.</p>
   </div>

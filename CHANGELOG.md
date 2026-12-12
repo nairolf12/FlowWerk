@@ -34,6 +34,17 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
   `websites.html`); ausgewogene Zeilenumbrüche (`text-wrap`) auf
   `index.html`, `sumflow.html`, `websites.html`, `changelog.html`
 - `websites.html`: „weiter laufen“ → „weiterlaufen“
+- **Behoben:** Die beiden Screenshots auf `sumflow.html` wurden seit dem
+  Feinschliff verzerrt dargestellt (feste `height`-Angabe ohne
+  `height:auto`)
+- Bilder `sumflow.html` als WebP in mehreren Breiten (`<picture>` +
+  `srcset`, PNG bleibt als Rückfall): Ladevolumen der Seite von ≈ 1,1 MB auf
+  198–324 KB je nach Gerät; der Hero-Screenshot wird unter 1025 px (dort
+  ausgeblendet) gar nicht mehr geladen und hat sonst `fetchpriority="high"`.
+  Neue Dateien: `screenshot-*-{800,1200,1600}.webp`,
+  `beispiele/beispiel-*-{400,800}.webp`
+- `.htaccess`: MIME-Typ und Caching für WebP, Komprimierung für Textdateien
+  (nur wenn `mod_deflate` und `mod_filter` vorhanden sind)
 
 ## 2026-12-11
 

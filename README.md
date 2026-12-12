@@ -9,7 +9,7 @@ Die Website liegt bei **netcup Webhosting**. Veröffentlicht wird **manuell**:
 geänderte Dateien per SFTP oder über den Dateimanager in den Webroot hochladen.
 
 - `git push` veröffentlicht **nicht**. GitHub Pages ist abgeschaltet.
-- Nicht hochladen: `README.md`, `CHANGELOG.md`, `PRODUCT.md`, `DESIGN.md` und alles, was mit `.git` beginnt.
+- Nicht hochladen: `README.md`, `CHANGELOG.md`, `PRODUCT.md`, `DESIGN.md`, `tools/` und alles, was mit `.git` beginnt.
 - Nach dem Upload prüfen: Startseite, geänderte Seiten, Downloads, 404-Seite.
 
 ## Dateien
@@ -23,15 +23,25 @@ datenschutz.html           ← Datenschutzerklärung sumFlow
 datenschutz-flowwerk.html  ← Datenschutzerklärung flowWerk
 404.html                   ← Fehlerseite (absolute Pfade)
 .htaccess                  ← HTTPS/Weiterleitungen, Caching, Sicherheits-Header
-beispiele/                 ← Beispiel-PDFs als Bilder für sumflow.html
+beispiele/                 ← Beispiel-PDFs als Bilder für sumflow.html (PNG + WebP 400/800)
 downloads/                 ← Installer (versionsnummeriert)
 fonts/                     ← Manrope (WOFF2, lokal) inkl. Lizenz
-favicon.svg, logo-512.png, og-image.png, screenshot-*.png
+favicon.svg, logo-512.png, og-image.png, screenshot-*.png (+ screenshot-*-800/1200/1600.webp)
 robots.txt, sitemap.xml    ← Crawler-Steuerung und SEO
 CHANGELOG.md               ← Website-Changelog (nicht der Produkt-Changelog)
 PRODUCT.md                 ← Produktkontext für Gestaltung und Texte (intern)
 DESIGN.md                  ← Visuelles System: Tokens, Typo, Komponenten (intern)
 ```
+
+## Bilder auf sumflow.html austauschen
+Die Seite zeigt WebP-Fassungen in mehreren Breiten, das PNG ist nur Rückfall.
+Nach dem Austausch von `screenshot-*.png` oder `beispiele/*.png` die
+WebP-Dateien neu erzeugen und mit hochladen:
+```
+python3 tools/webp.py
+```
+Breite und Höhe im `<img>` an das neue PNG anpassen, falls sich das
+Seitenverhältnis ändert. `tools/` nicht hochladen.
 
 ## Neue sumFlow-Version veröffentlichen
 1. Installer nach `downloads/` legen, mit Versionsnummer benannt:
