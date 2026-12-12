@@ -8,6 +8,15 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ## 2026-12-12
 
+- **Live-Stand wiederhergestellt:** Commit `cf7382b` vom 2026-12-03 (Live-Stand
+  von flow-werk.de mit Referenzen und Instagram) lag nur auf dem Zweig
+  `claude/adoring-darwin-d7bgnp` und fehlte in `main`, auf dem die Arbeit
+  vom 11./12.12. aufbaute. Per Cherry-Pick übernommen: Abschnitt
+  „Referenz“ auf `websites.html` (Plotterstüble, Physiotherapie Martin Ege)
+  mit `referenzen/`, Instagram-Link im Footer aller Hauptseiten und
+  `sameAs` im JSON-LD, Instagram-Absatz in beiden Datenschutzerklärungen,
+  `sitemap.xml`-Daten. Konflikt im Footer von `sumflow.html` und
+  `changelog.html` von Hand gelöst
 - Durchgehend „du“: `websites.html` vom Siezen umgestellt (19 Stellen),
   „euren“ auf `index.html` → „deinen“
 - `websites.html`: Hero-Button „Was ich mache“ → „Leistungen ansehen“
