@@ -6,6 +6,18 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ---
 
+## 2026-12-12
+
+- Durchgehend „du“: `websites.html` vom Siezen umgestellt (19 Stellen),
+  „euren“ auf `index.html` → „deinen“
+- `websites.html`: Hero-Button „Was ich mache“ → „Leistungen ansehen“
+- `changelog.html`: Zurück-Link heißt „Zurück zu sumFlow“ (führte schon
+  immer zu `sumflow.html`, hieß aber „Zurück zur Startseite“); toter
+  Footer-Link „stafFlow“ zeigt auf `index.html#produkte`
+- `sumflow.html`: vier Schließen-Buttons der Rechtstext-Fenster mit
+  `aria-label="Schließen"`
+- `.gitignore` für den lokalen Ordner `upload/`
+
 ## 2026-12-11
 
 - Kontrast auf WCAG AA gebracht: `--ink-2` 66 → 74 %, `--ink-3` 44 → 64 %,

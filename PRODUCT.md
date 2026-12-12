@@ -67,8 +67,9 @@ Arbeitsalltag, nicht Hype.
 
 - Deutsch. **Durchgehend „du“** auf allen Seiten, auch auf der
   Website-Dienstleistung.
-  *Stand 2026-12-11:* `websites.html` siezt noch; `index.html` mischt „du“
-  und „euch“. Beides ist an die Regel anzugleichen.
+  Seit 2026-12-12 umgesetzt (`websites.html`, `index.html`). Vorbereitete
+  Mailtexte, die der Besucher selbst abschickt, bleiben neutral
+  („Guten Tag, …“).
 - Kurze Sätze, konkrete Wörter, Fachbegriffe nur, wo die Zielgruppe sie selbst
   benutzt (EÜR, Mahnung, Lieferschein).
 - Offen: ob die Marke als „wir“ oder als „ich“ spricht. Heute nutzt die
