@@ -253,7 +253,7 @@ section#pricing::before{background:radial-gradient(circle,rgba(59,130,246,.18),t
 .sh{text-align:center;max-width:620px;margin:0 auto 62px;position:relative;z-index:3}
 .etag{font-size:.73rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
 .etag.tc{color:var(--teal-deep)}
-.etag.bc{color:var(--blue-deep)}
+.etag.bl{color:var(--blue-deep)}
 h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-spacing:-.034em;margin-bottom:16px;color:var(--navy)}
 .ssub{font-size:1.02rem;line-height:1.74;color:var(--ink-2)}
 
@@ -292,6 +292,7 @@ h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-sp
 .bc p{font-size:.91rem;color:var(--ink-2);line-height:1.7}
 .bc1lay{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:start}
 @media(max-width:640px){.bc1lay{grid-template-columns:1fr;gap:20px}}
+@media(min-width:641px){.bc1mini{margin-top:58px}} /* frei von der großen Kachelnummer */
 .bc1mini{
   min-width:190px;padding:14px;border-radius:14px;
   background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.65));
@@ -348,7 +349,7 @@ h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-sp
   background:linear-gradient(150deg,rgba(25,184,166,.22),rgba(25,184,166,.1));
   border:1px solid rgba(25,184,166,.3);box-shadow:0 1px 0 rgba(255,255,255,.7) inset;
 }
-.ckt h4{font-size:.94rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ckt h3{font-size:.94rem;font-weight:700;color:var(--navy);margin-bottom:4px}
 .ckt p{font-size:.86rem;color:var(--ink-2);line-height:1.62}
 
 /* ============================ DOWNLOAD ============================ */
@@ -508,7 +509,7 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
 .fbl .logo-text{color:var(--on-navy)}
 .fbl .logo path[stroke="#17212B"]{stroke:var(--on-navy)}
 .ftag{font-size:.87rem;color:var(--on-navy-2);line-height:1.7;max-width:250px;margin-bottom:18px}
-.fcol h4{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-3);margin-bottom:16px}
+.fcol h3{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-3);margin-bottom:16px}
 .fcol ul{list-style:none;display:flex;flex-direction:column;gap:11px}
 .fcol a,.fcol button{font-size:.88rem;color:var(--on-navy-2);transition:color .2s;background:none;border:none;padding:0;text-align:left;cursor:pointer;font-family:var(--font)}
 .fcol a:hover,.fcol button:hover{color:var(--on-navy)}
@@ -519,10 +520,10 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
 /* ============================ MODALS ============================ */
 .ov{
   position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;
-  padding:48px 20px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);
+  padding:48px 20px;overflow-y:auto;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s linear .25s;
   background:rgba(23,33,43,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
-.ov.open{opacity:1;pointer-events:all}
+.ov.open{opacity:1;pointer-events:all;visibility:visible;transition:opacity .25s var(--ease),visibility 0s}
 .modal{
   position:relative;width:100%;max-width:700px;margin:auto;padding:48px;border-radius:var(--r3);
   background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(246,247,244,.93));
@@ -621,6 +622,10 @@ section#pdfs::before{content:"";position:absolute;width:680px;height:680px;borde
   .r{opacity:1;transform:none}
   .logo path{stroke-dashoffset:0}
 }
+
+/* Feinschliff: ausgewogene Umbrüche, keine Einzelwörter in der letzten Zeile */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
 </style>
 <script type="application/ld+json">
 {
@@ -726,7 +731,7 @@ function ckProceed(){
     <div class="mscene" id="ms">
       <div class="mcard" id="mc">
         <div class="mbar"><span class="mdot" style="background:#FF5F57"></span><span class="mdot" style="background:#FFBD2E"></span><span class="mdot" style="background:#28C840"></span><span class="mtitle">sumFlow &mdash; Dashboard</span></div>
-        <img src="screenshot-dashboard.png" alt="sumFlow Dashboard &ndash; Übersicht über offene Rechnungen, Umsatz und letzte Aktivitäten" style="width:100%;display:block;border-bottom-left-radius:14px;border-bottom-right-radius:14px"/>
+        <img src="screenshot-dashboard.png" width="1600" height="971" alt="sumFlow Dashboard &ndash; Übersicht über offene Rechnungen, Umsatz und letzte Aktivitäten" style="width:100%;display:block;border-bottom-left-radius:14px;border-bottom-right-radius:14px"/>
       </div>
     </div>
   </div>
@@ -770,7 +775,7 @@ function ckProceed(){
 
 <section id="how">
   <div class="c">
-    <div class="sh r"><div class="etag bc">So einfach</div><h2>In drei Schritten<br><span class="gt">startklar</span></h2><p class="ssub">sumFlow ist f&uuml;r Menschen gebaut, die Geld verdienen wollen &mdash; nicht f&uuml;r das Bedienen von Software.</p></div>
+    <div class="sh r"><div class="etag bl">So einfach</div><h2>In drei Schritten<br><span class="gt">startklar</span></h2><p class="ssub">sumFlow ist f&uuml;r Menschen gebaut, die Geld verdienen wollen &mdash; nicht f&uuml;r das Bedienen von Software.</p></div>
     <div class="how-g">
       <div class="how-s r"><span class="stepn">SCHRITT 01</span><h3>Herunterladen &amp; starten</h3><p>Installer &ouml;ffnen, fertig. Kein Account, keine E-Mail-Best&auml;tigung. Nach 30 Sekunden ist sumFlow einsatzbereit.</p><span class="sarr">&rarr;</span></div>
       <div class="how-s r r1"><span class="stepn">SCHRITT 02</span><h3>Firmendaten einrichten</h3><p>Logo, Name, Adresse, Bankverbindung einmalig hinterlegen &mdash; erscheint dann auf allen Rechnungen, Angeboten und Mahnungen.</p><span class="sarr">&rarr;</span></div>
@@ -784,17 +789,17 @@ function ckProceed(){
     <div class="ps">
       <div class="inv-prev r">
         <div class="ibar"><span class="mdot" style="background:#FF5F57"></span><span class="mdot" style="background:#FFBD2E"></span><span class="mdot" style="background:#28C840"></span><span class="ibt">sumFlow &mdash; Belege &amp; E-Rechnungen</span></div>
-        <img src="screenshot-belege.png" alt="sumFlow &ndash; Belege und E-Rechnungen: ein importierter PDF-Beleg, bei dem Datum, Kategorie, Beschreibung und Betrag automatisch erkannt wurden" style="width:100%;display:block"/>
+        <img src="screenshot-belege.png" width="1600" height="889" loading="lazy" alt="sumFlow &ndash; Belege und E-Rechnungen: ein importierter PDF-Beleg, bei dem Datum, Kategorie, Beschreibung und Betrag automatisch erkannt wurden" style="width:100%;display:block"/>
       </div>
       <div class="ptxt r r1">
         <div class="etag tc">Das Produkt</div>
         <h2>Deine Daten,<br><span class="gt">dein Ger&auml;t</span></h2>
         <p class="ssub" style="margin-bottom:36px">sumFlow l&auml;uft vollst&auml;ndig lokal. Keine Anmeldung, keine monatlichen Kosten, keine Datenweitergabe. Deine Kundendaten geh&ouml;ren ausschlie&szlig;lich dir.</p>
         <div class="cl">
-          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h4>100 % offline</h4><p>sumFlow funktioniert ohne Internetverbindung. Alle Daten liegen auf deinem Ger&auml;t.</p></div></div>
-          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h4>Mac &amp; Windows</h4><p>Ein Lizenzschl&uuml;ssel, beide Plattformen. Wechsel jederzeit per Datensicherung.</p></div></div>
-          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h4>Professionelle PDFs</h4><p>Rechnungen, Angebote, Mahnungen und Lieferscheine aus einem Guss &mdash; mit deinem Logo.</p></div></div>
-          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h4>Einmalig zahlen</h4><p>Kein Abo. sumFlow wird einmal gekauft und l&auml;uft dauerhaft. Alle Updates der Hauptversion 3.x sind kostenlos.</p></div></div>
+          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h3>100 % offline</h3><p>sumFlow funktioniert ohne Internetverbindung. Alle Daten liegen auf deinem Ger&auml;t.</p></div></div>
+          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h3>Mac &amp; Windows</h3><p>Ein Lizenzschl&uuml;ssel, beide Plattformen. Wechsel jederzeit per Datensicherung.</p></div></div>
+          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h3>Professionelle PDFs</h3><p>Rechnungen, Angebote, Mahnungen und Lieferscheine aus einem Guss &mdash; mit deinem Logo.</p></div></div>
+          <div class="ck"><div class="ckm" style="font-size:.7rem;font-weight:700">&#10003;</div><div class="ckt"><h3>Einmalig zahlen</h3><p>Kein Abo. sumFlow wird einmal gekauft und l&auml;uft dauerhaft. Alle Updates der Hauptversion 3.x sind kostenlos.</p></div></div>
         </div>
       </div>
     </div>
@@ -803,7 +808,7 @@ function ckProceed(){
 
 <section id="pdfs">
   <div class="c">
-    <div class="sh r"><div class="etag bc">Neu in 3.8</div><h2>PDFs aus<br><span class="gt">einem Guss</span></h2><p class="ssub">Rechnung, Angebot, Mahnung und Lieferschein im selben klaren Layout: dein Logo, Absenderzeile &uuml;ber der Anschrift, Betr&auml;ge rechtsb&uuml;ndig, Bankverbindung direkt beim Zahlungshinweis und eine vollst&auml;ndige Fu&szlig;zeile mit Steuernummer.</p></div>
+    <div class="sh r"><div class="etag bl">Neu in 3.8</div><h2>PDFs aus<br><span class="gt">einem Guss</span></h2><p class="ssub">Rechnung, Angebot, Mahnung und Lieferschein im selben klaren Layout: dein Logo, Absenderzeile &uuml;ber der Anschrift, Betr&auml;ge rechtsb&uuml;ndig, Bankverbindung direkt beim Zahlungshinweis und eine vollst&auml;ndige Fu&szlig;zeile mit Steuernummer.</p></div>
     <div class="pdfg">
       <figure class="pdfc r"><img src="beispiele/beispiel-rechnung.png" width="800" height="1131" loading="lazy" alt="Beispielrechnung aus sumFlow mit Musterdaten: Positionstabelle, Rechnungsbetrag, Hinweis nach &sect;19 UStG und Bankverbindung"><figcaption>Rechnung</figcaption></figure>
       <figure class="pdfc r r1"><img src="beispiele/beispiel-angebot.png" width="800" height="1131" loading="lazy" alt="Beispielangebot aus sumFlow mit Musterdaten und G&uuml;ltigkeitsdatum"><figcaption>Angebot</figcaption></figure>
@@ -816,7 +821,7 @@ function ckProceed(){
 
 <section id="download">
   <div class="c">
-    <div class="sh r"><div class="etag bc">Download</div><h2>F&uuml;r <span class="gt">Mac und Windows</span></h2><p class="ssub">Kostenlos testen. F&uuml;r den dauerhaften Einsatz wird ein Lizenzschl&uuml;ssel ben&ouml;tigt.</p></div>
+    <div class="sh r"><div class="etag bl">Download</div><h2>F&uuml;r <span class="gt">Mac und Windows</span></h2><p class="ssub">Kostenlos testen. F&uuml;r den dauerhaften Einsatz wird ein Lizenzschl&uuml;ssel ben&ouml;tigt.</p></div>
     <div class="vstrip r"><span class="vsl">Aktuelle stabile Version:</span><strong class="vsv dvv"></strong><span class="vsd dvd"></span><a href="#" class="vsa cl-link">Changelog</a></div>
     <div class="dlg">
       <div class="dlc r"><div class="dlch"><div class="dlci" style="font-size:.85rem;font-weight:800;letter-spacing:-.02em">mac</div><div><div class="dlcn">macOS</div><div class="dlcr">macOS 11 Big Sur oder neuer &middot; Apple Silicon &amp; Intel</div></div></div><div class="vtag"><svg viewBox="0 0 24 24" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span class="dvt"></span></div><a href="#" id="dlm" class="dlb" download><svg viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M7 11l5 5 5-5M12 4v12"/></svg>sumFlow f&uuml;r macOS laden (.dmg)</a><div class="dln"><b>Systemvoraussetzungen:</b> macOS 11 Big Sur oder neuer &middot; Apple Silicon &amp; Intel<br><b>Sprache:</b> Deutsch &middot; <b>Gr&ouml;&szlig;e:</b> ca. 30 MB &middot; <b>Modus:</b> vollst&auml;ndig offline<br><b>Installation:</b> DMG &ouml;ffnen &rarr; sumFlow in Programme ziehen.<br><b>Erster Start:</b> Rechtsklick &rarr; &bdquo;&Ouml;ffnen&ldquo; &rarr; erneut &bdquo;&Ouml;ffnen&ldquo;. Einmalig n&ouml;tig.</div></div>
@@ -840,7 +845,7 @@ function ckProceed(){
 
 <section id="faq">
   <div class="c">
-    <div class="sh r"><div class="etag bc">FAQ</div><h2><span class="gt">H&auml;ufige Fragen</span></h2></div>
+    <div class="sh r"><div class="etag bl">FAQ</div><h2><span class="gt">H&auml;ufige Fragen</span></h2></div>
     <div class="fw" id="faqlist"></div>
   </div>
 </section>
@@ -856,9 +861,9 @@ function ckProceed(){
         </svg>
         <div class="logo-text"><b>sum</b>Flow</div>
       </a><p class="ftag">Lokale Buchhaltungssoftware f&uuml;r Kleingewerbe und Freiberufler.</p><p style="font-size:.78rem;color:var(--on-navy-3);margin-top:14px;line-height:1.8">Ein Produkt von <strong style="color:rgba(246,247,244,.78)">flowWerk</strong><br>Auch von flowWerk: <a href="index.html#produkte" style="color:#7FB0FA;text-decoration:underline;text-underline-offset:2px" title="Personalplanung als Web-App">stafFlow</a> &ndash; Dienstplanung f&uuml;r Teams</p></div>
-      <div class="fcol"><h4>Produkt</h4><ul><li><a href="#features">Funktionen</a></li><li><a href="#download">Download</a></li><li><a href="#pricing">Preise</a></li><li><a href="#" class="cl-link">Changelog</a></li></ul></div>
-      <div class="fcol"><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#" id="fmail">E-Mail schreiben</a></li></ul></div>
-      <div class="fcol"><h4>Rechtliches</h4><ul><li><button onclick="om('ovi')">Impressum</button></li><li><a href="datenschutz.html">Datenschutz</a></li><li><button onclick="om('ova')">AGB</button></li><li><button onclick="om('ovw')">Widerruf</button></li><li><button onclick="om('oveula')">EULA</button></li></ul></div>
+      <div class="fcol"><h3>Produkt</h3><ul><li><a href="#features">Funktionen</a></li><li><a href="#download">Download</a></li><li><a href="#pricing">Preise</a></li><li><a href="#" class="cl-link">Changelog</a></li></ul></div>
+      <div class="fcol"><h3>Support</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#" id="fmail">E-Mail schreiben</a></li></ul></div>
+      <div class="fcol"><h3>Rechtliches</h3><ul><li><button onclick="om('ovi')">Impressum</button></li><li><a href="datenschutz.html">Datenschutz</a></li><li><button onclick="om('ova')">AGB</button></li><li><button onclick="om('ovw')">Widerruf</button></li><li><button onclick="om('oveula')">EULA</button></li></ul></div>
     </div>
     <div class="fbot"><span class="fcp" id="fcp"></span><span class="fver" id="fver"></span></div>
   </div>
@@ -930,7 +935,7 @@ function ckProceed(){
 <div class="ov" id="ova"><div class="modal"><button class="mcl" onclick="cm('ova')" aria-label="Schließen">&#10005;</button><h2>Allgemeine Gesch&auml;ftsbedingungen</h2><p class="msub">Stand: <span class="agbd"></span></p><div class="legal" id="ova-c"></div></div></div>
 <div class="ov" id="ovw"><div class="modal"><button class="mcl" onclick="cm('ovw')" aria-label="Schließen">&#10005;</button><h2>Widerrufsbelehrung</h2><p class="msub">F&uuml;r digitale Inhalte (Software/Lizenzschl&uuml;ssel) gem&auml;&szlig; &sect;356 Abs. 5 BGB</p><div class="legal" id="ovw-c"></div></div></div>
 
-<div class="ck-bar" id="ckbar">
+<div class="ck-bar" id="ckbar" role="region" aria-label="Hinweis zum Datenschutz">
   <div class="ck-t">Diese Website verwendet keine Tracking-Cookies und keine Analyse-Tools. <a href="datenschutz.html" style="color:var(--blue2);text-decoration:underline">Datenschutzerkl&auml;rung</a></div>
   <button class="ck-ok" onclick="document.getElementById('ckbar').classList.add('gone');localStorage.setItem('ff_ck2','1')">OK</button>
 </div>
@@ -1042,7 +1047,7 @@ function cm(id){document.getElementById(id).classList.remove('open');document.bo
 document.querySelectorAll('.ov').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)cm(m.id)})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(m=>cm(m.id))});
 
-[{q:'F\u00fcr wen ist sumFlow geeignet?',a:'sumFlow richtet sich an Kleingewerbetreibende und Freiberufler in Deutschland, die unter der Kleinunternehmerregelung (\u00a719 UStG) arbeiten und keine Umsatzsteuer ausweisen. Typische Nutzer: Handwerker, Kreative, Berater, Onlineshop-Betreiber, Dienstleister.'},{q:'Wo werden meine Daten gespeichert?',a:'Ausschlie\u00dflich lokal auf deinem Rechner \u2014 in einem pers\u00f6nlichen App-Datenordner den sumFlow beim ersten Start automatisch anlegt. Keine Cloud, kein Server, keine Datenweitergabe. sumFlow funktioniert vollst\u00e4ndig offline.'},{q:'Kann ich zwischen Mac und Windows wechseln?',a:'Ja. Die Datensicherung erstellt eine plattform\u00fcbergreifende ZIP-Datei. Beim Wiederherstellen auf einem anderen System werden alle Pfade automatisch angepasst \u2014 nahtlos, ohne manuelle Nacharbeit.'},{q:'Muss ich monatlich zahlen?',a:'Nein. sumFlow kostet einmalig 69 \u20ac \u2014 kein Abo, keine monatlichen Kosten. Alle Updates der Hauptversion 3.x sind kostenlos, und die installierte Version l\u00e4uft dauerhaft und ohne Einschr\u00e4nkung.'},{q:'Kann ich sumFlow vor dem Kauf testen?',a:'Ja. Du kannst sumFlow kostenlos herunterladen und testen \u2014 ohne Zeitlimit. In der Testversion sind bis zu 5 Rechnungen und 3 Angebote m\u00f6glich, PDFs enthalten das Wasserzeichen \u201eTESTVERSION\u201c. Mahnwesen, E\u00dcR-Export, Datensicherung und Lieferscheine sind der Vollversion vorbehalten. Mit einem Lizenzschl\u00fcssel werden alle Einschr\u00e4nkungen sofort aufgehoben.'},{q:'Was enth\u00e4lt der E\u00dcR-Export?',a:'Einnahmen aus Rechnungen, manuelle Betriebseinnahmen, Betriebsausgaben nach Kategorie und Gesamtgewinn \u2014 als Excel und als druckfertiges PDF. Einnahmen aus Rechnungen z\u00e4hlen nach dem Zuflussprinzip (\u00a711 EStG) im Jahr des Zahlungseingangs; offene Rechnungen bleiben au\u00dfen vor. Erg\u00e4nzend zur Steuererkl\u00e4rung; ersetzt keine Steuerberatung.'},{q:'Warum erscheint eine Rechnung nicht in meiner E\u00dcR?',a:'Die E\u00dcR z\u00e4hlt Einnahmen erst, wenn sie bezahlt sind \u2014 im Jahr des Zahlungseingangs. Markiere die Rechnung unter \u201eRechnungen\u201c als bezahlt und gib das Datum des Geldeingangs an.'},{q:'Ich habe eine Rechnung im Dezember geschrieben, das Geld kam im Januar. In welchem Jahr z\u00e4hlt sie?',a:'Im Januar-Jahr, also im Jahr des Zahlungseingangs (Zuflussprinzip). sumFlow ordnet das automatisch richtig zu, sobald du das Zahlungsdatum eintr\u00e4gst.'},{q:'Kann ich einen Kunden l\u00f6schen, f\u00fcr den es schon Rechnungen gibt?',a:'Nein. Rechnungen sind aufbewahrungspflichtig und brauchen ihre Empf\u00e4ngeradresse; sumFlow weist darauf hin und beh\u00e4lt den Kunden.'},{q:'Bekomme ich Updates kostenlos?',a:'Ja, alle Updates innerhalb der gekauften Hauptversion (z.B. 3.7 \u2192 3.8) sind kostenlos. F\u00fcr eine k\u00fcnftige neue Hauptversion (4.x) ist ein neuer Lizenzschl\u00fcssel n\u00f6tig \u2014 das ist keine Pflicht, deine Version 3.x l\u00e4uft dauerhaft weiter.'},{q:'Wie bekomme ich meinen Lizenzschl\u00fcssel?',a:'Nach dem Kauf erh\u00e4ltst du deinen Lizenzschl\u00fcssel in der Regel innerhalb weniger Stunden per E-Mail. Er ist digital signiert und damit f\u00e4lschungssicher. Du f\u00fcgst ihn beim ersten Start von sumFlow ein oder sp\u00e4ter unter Einstellungen \u203a Lizenz \u2014 er wird dauerhaft gespeichert.'},{q:'Mein Lizenzschl\u00fcssel wird nicht angenommen.',a:'Bitte den Schl\u00fcssel vollst\u00e4ndig aus der E-Mail kopieren und einf\u00fcgen \u2014 er beginnt mit SF1- und ist recht lang. Leerzeichen und Zeilenumbr\u00fcche werden automatisch entfernt. Ein Schl\u00fcssel f\u00fcr eine andere Hauptversion (z.B. 4.x) funktioniert in 3.x nicht und umgekehrt.'}].forEach(({q,a})=>{const d=document.createElement('div');d.className='fi';d.innerHTML='<button class="fq">'+q+'<span class="fico">+</span></button><div class="fa"><div class="fai">'+a+'</div></div>';d.querySelector('.fq').addEventListener('click',()=>d.classList.toggle('open'));document.getElementById('faqlist').appendChild(d)});
+[{q:'F\u00fcr wen ist sumFlow geeignet?',a:'sumFlow richtet sich an Kleingewerbetreibende und Freiberufler in Deutschland, die unter der Kleinunternehmerregelung (\u00a719 UStG) arbeiten und keine Umsatzsteuer ausweisen. Typische Nutzer: Handwerker, Kreative, Berater, Onlineshop-Betreiber, Dienstleister.'},{q:'Wo werden meine Daten gespeichert?',a:'Ausschlie\u00dflich lokal auf deinem Rechner \u2014 in einem pers\u00f6nlichen App-Datenordner den sumFlow beim ersten Start automatisch anlegt. Keine Cloud, kein Server, keine Datenweitergabe. sumFlow funktioniert vollst\u00e4ndig offline.'},{q:'Kann ich zwischen Mac und Windows wechseln?',a:'Ja. Die Datensicherung erstellt eine plattform\u00fcbergreifende ZIP-Datei. Beim Wiederherstellen auf einem anderen System werden alle Pfade automatisch angepasst \u2014 nahtlos, ohne manuelle Nacharbeit.'},{q:'Muss ich monatlich zahlen?',a:'Nein. sumFlow kostet einmalig 69 \u20ac \u2014 kein Abo, keine monatlichen Kosten. Alle Updates der Hauptversion 3.x sind kostenlos, und die installierte Version l\u00e4uft dauerhaft und ohne Einschr\u00e4nkung.'},{q:'Kann ich sumFlow vor dem Kauf testen?',a:'Ja. Du kannst sumFlow kostenlos herunterladen und testen \u2014 ohne Zeitlimit. In der Testversion sind bis zu 5 Rechnungen und 3 Angebote m\u00f6glich, PDFs enthalten das Wasserzeichen \u201eTESTVERSION\u201c. Mahnwesen, E\u00dcR-Export, Datensicherung und Lieferscheine sind der Vollversion vorbehalten. Mit einem Lizenzschl\u00fcssel werden alle Einschr\u00e4nkungen sofort aufgehoben.'},{q:'Was enth\u00e4lt der E\u00dcR-Export?',a:'Einnahmen aus Rechnungen, manuelle Betriebseinnahmen, Betriebsausgaben nach Kategorie und Gesamtgewinn \u2014 als Excel und als druckfertiges PDF. Einnahmen aus Rechnungen z\u00e4hlen nach dem Zuflussprinzip (\u00a711 EStG) im Jahr des Zahlungseingangs; offene Rechnungen bleiben au\u00dfen vor. Erg\u00e4nzend zur Steuererkl\u00e4rung; ersetzt keine Steuerberatung.'},{q:'Warum erscheint eine Rechnung nicht in meiner E\u00dcR?',a:'Die E\u00dcR z\u00e4hlt Einnahmen erst, wenn sie bezahlt sind \u2014 im Jahr des Zahlungseingangs. Markiere die Rechnung unter \u201eRechnungen\u201c als bezahlt und gib das Datum des Geldeingangs an.'},{q:'Ich habe eine Rechnung im Dezember geschrieben, das Geld kam im Januar. In welchem Jahr z\u00e4hlt sie?',a:'Im Januar-Jahr, also im Jahr des Zahlungseingangs (Zuflussprinzip). sumFlow ordnet das automatisch richtig zu, sobald du das Zahlungsdatum eintr\u00e4gst.'},{q:'Kann ich einen Kunden l\u00f6schen, f\u00fcr den es schon Rechnungen gibt?',a:'Nein. Rechnungen sind aufbewahrungspflichtig und brauchen ihre Empf\u00e4ngeradresse; sumFlow weist darauf hin und beh\u00e4lt den Kunden.'},{q:'Bekomme ich Updates kostenlos?',a:'Ja, alle Updates innerhalb der gekauften Hauptversion (z.B. 3.7 \u2192 3.8) sind kostenlos. F\u00fcr eine k\u00fcnftige neue Hauptversion (4.x) ist ein neuer Lizenzschl\u00fcssel n\u00f6tig \u2014 das ist keine Pflicht, deine Version 3.x l\u00e4uft dauerhaft weiter.'},{q:'Wie bekomme ich meinen Lizenzschl\u00fcssel?',a:'Nach dem Kauf erh\u00e4ltst du deinen Lizenzschl\u00fcssel in der Regel innerhalb weniger Stunden per E-Mail. Er ist digital signiert und damit f\u00e4lschungssicher. Du f\u00fcgst ihn beim ersten Start von sumFlow ein oder sp\u00e4ter unter Einstellungen \u203a Lizenz \u2014 er wird dauerhaft gespeichert.'},{q:'Mein Lizenzschl\u00fcssel wird nicht angenommen.',a:'Bitte den Schl\u00fcssel vollst\u00e4ndig aus der E-Mail kopieren und einf\u00fcgen \u2014 er beginnt mit SF1- und ist recht lang. Leerzeichen und Zeilenumbr\u00fcche werden automatisch entfernt. Ein Schl\u00fcssel f\u00fcr eine andere Hauptversion (z.B. 4.x) funktioniert in 3.x nicht und umgekehrt.'}].forEach(({q,a})=>{const d=document.createElement('div');d.className='fi';d.innerHTML='<button class="fq">'+q+'<span class="fico">+</span></button><div class="fa"><div class="fai">'+a+'</div></div>';var fqb=d.querySelector('.fq');fqb.setAttribute('aria-expanded','false');fqb.addEventListener('click',()=>{fqb.setAttribute('aria-expanded',String(d.classList.toggle('open')))});document.getElementById('faqlist').appendChild(d)});
 
 const lbox='<div class="lbox">';
 document.getElementById('ovi-c').innerHTML='<h3>Verantwortlich</h3><p><strong>'+V.pubName+'</strong><br>flowWerk<br>'+V.pubStreet+'<br>'+V.pubCity+'</p><h3>Kontakt</h3><p>E-Mail: <a href="mailto:'+V.mail+'">'+V.mail+'</a></p><h3>Umsatzsteuer</h3><p>'+V.ust+'</p><h3>Haftung f\u00fcr Inhalte</h3><p>Als Dienstanbieter sind wir gem\u00e4\u00df \u00a77 Abs.1 TMG f\u00fcr eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.</p><h3>Urheberrecht</h3><p>Die erstellten Inhalte unterliegen dem deutschen Urheberrecht. Vervielf\u00e4ltigung bedarf der schriftlichen Zustimmung.</p>';

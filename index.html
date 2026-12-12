@@ -408,7 +408,7 @@ footer::before{
 .f-brand .logo-text{color:var(--on-navy)}
 .f-tag{font-size:.88rem;color:var(--on-navy-2);margin-top:12px}
 .f-links{display:flex;gap:26px;flex-wrap:wrap}
-.f-links a,.f-links button{font-size:.88rem;color:var(--on-navy-2);transition:color .25s}
+.f-links a,.f-links button{font-size:.88rem;line-height:inherit;padding:0;color:var(--on-navy-2);transition:color .25s}
 .f-links a:hover,.f-links button:hover{color:var(--on-navy)}
 .f-bot{border-top:1px solid rgba(246,247,244,.13);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .f-cp{font-size:.8rem;color:var(--on-navy-3)}
@@ -449,6 +449,10 @@ footer::before{
   .mark::after{transform:scaleX(1)}
   .logo .wv path{stroke-dashoffset:0}
 }
+
+/* Feinschliff: ausgewogene Umbrüche, keine Einzelwörter in der letzten Zeile */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
 </style>
 <script type="application/ld+json">
 {
@@ -520,6 +524,7 @@ footer::before{
 </nav>
 
 <!-- ============================ HERO ============================ -->
+<main>
 <header class="hero" id="top">
   <div class="ambient" aria-hidden="true">
     <div class="blob b-teal"></div>
@@ -710,6 +715,8 @@ footer::before{
 </section>
 
 <!-- ========================= FOOTER ========================= -->
+</main>
+
 <footer>
   <div class="c">
     <div class="f-top">

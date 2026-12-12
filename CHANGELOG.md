@@ -22,6 +22,18 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
   an die Design-Tokens angeschlossen, `<header>`/`<main>`, reduced-motion
 - `sumflow.html`: nach Klick auf einen Download-Button erscheint darunter
   eine Bestätigung mit dem nächsten Installationsschritt
+- Feinschliff `sumflow.html`: Etiketten „So einfach“, „Neu in 3.8“, „FAQ“
+  wurden als große weiße Kästen dargestellt (Klasse `bc` kollidierte mit den
+  Funktionskacheln) → Klasse `bl`; Mini-Übersicht der Dashboard-Kachel nicht
+  mehr über der großen „01“; geschlossene Fenster (Impressum, AGB, Kauf …)
+  jetzt wirklich verborgen (`visibility`), vorher per Tab erreichbar und für
+  Screenreader lesbar; FAQ mit `aria-expanded`; Screenshots mit Breite/Höhe;
+  Überschriftenfolge ohne Sprung (h4 → h3); Hinweisleiste als Bereich
+- Alle Hauptseiten mit `<main>`; `links.html` mit `h1`; Footer-Link
+  „Impressum“ sitzt auf derselben Linie wie die übrigen (`index.html`,
+  `websites.html`); ausgewogene Zeilenumbrüche (`text-wrap`) auf
+  `index.html`, `sumflow.html`, `websites.html`, `changelog.html`
+- `websites.html`: „weiter laufen“ → „weiterlaufen“
 
 ## 2026-12-11
 
