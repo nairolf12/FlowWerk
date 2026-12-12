@@ -55,6 +55,12 @@ Glaubwürdigkeitsbeleg und Gesprächsöffner, kein eigener Funnel.
 Leitsatz: *Apps. Tools. Alles im Flow.* – Flow heißt hier: weniger Reibung im
 Arbeitsalltag, nicht Hype.
 
+## Gestaltungsvorgabe
+
+Verbindlich ist das CI-Datenblatt von flowWerk (Stand November 2026), gepflegt
+außerhalb dieses Repositorys. `DESIGN.md` beschreibt den Ist-Zustand des Codes
+und weicht heute noch davon ab.
+
 ## Wie es nicht aussehen soll
 
 - **Steife Buchhaltungssoftware** – grau, vollgestopft, Formular-Ästhetik à la

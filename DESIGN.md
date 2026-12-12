@@ -6,6 +6,16 @@ Beschreibt das visuelle System von flow-werk.de **so, wie es im Code steht**
 `datenschutz*.html`). Wofür die Seite da ist und wie sie klingt, steht in
 `PRODUCT.md`.
 
+> **Verbindlich ist das CI-Datenblatt von flowWerk** (Stand November 2026),
+> nicht dieses Dokument. Es wird außerhalb dieses Repositorys gepflegt und
+> kann sich noch ändern. Laut CI: nur die sieben Markenfarben als Volltöne,
+> keine Glas-Optik, Farbflecken, Verläufe, Transparenzen, Schatten, Korn;
+> Text nur in Graphite Navy oder Off White, Teal nur als grafischer Akzent;
+> Schnitte Regular bis Bold; Logos aus dem Logopaket. Die Live-Seiten
+> weichen davon heute noch ab (siehe unten). Ein Umbau der Startseite nach
+> CI liegt auf dem Zweig `claude/adoring-darwin-d7bgnp` (Commit `9f19698`),
+> ist aber nicht übernommen.
+
 Es gibt kein gemeinsames Stylesheet: Jede Seite trägt ihr CSS inline im
 `<style>`-Block und definiert die Tokens in `:root` selbst. Wer einen Token
 ändert, ändert ihn **in jeder Seite**. Maßgeblich ist `index.html`;
@@ -226,7 +236,10 @@ Festgehalten, nicht behoben.
 4. **Viele Zwischengrößen:** `sumflow.html` allein nutzt über 30
    verschiedene `font-size`-Werte zwischen .71 und 1.3 rem; eine feste
    Stufenleiter fehlt.
-5. **Spannung zu `PRODUCT.md`:** Glas, driftendes Farblicht und
+5. **Abweichung vom CI-Datenblatt:** Glas, Farbflecken, Verläufe, Schatten,
+   Korn und ExtraBold (h1, 800) sind laut CI nicht vorgesehen, prägen aber
+   alle Seiten außer `index.html` auf dem CI-Zweig.
+6. **Spannung zu `PRODUCT.md`:** Glas, driftendes Farblicht und
    Hover-Effekte sind die aufwendigste Schicht des Systems. `PRODUCT.md`
    verlangt „ruhig, präzise, Werkstatt“ und schnelle Seiten auf schwachen
    Geräten. Wo beides kollidiert, gewinnt Ruhe und Lesbarkeit.
