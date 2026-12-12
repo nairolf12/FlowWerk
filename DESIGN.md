@@ -8,16 +8,19 @@ Beschreibt das visuelle System von flow-werk.de **so, wie es im Code steht**
 
 > **Verbindlich ist das CI-Datenblatt von flowWerk** (Stand November 2026),
 > nicht dieses Dokument. Es wird außerhalb dieses Repositorys gepflegt und
-> kann sich noch ändern. Laut CI: nur die sieben Markenfarben als Volltöne,
-> keine Glas-Optik, Farbflecken, Verläufe, Transparenzen, Schatten, Korn;
+> kann sich noch ändern. Laut CI (Stand November 2026): nur die sieben
+> Markenfarben als Volltöne, keine Farbflecken, Verläufe, Korn;
 > Text nur in Graphite Navy oder Off White, Teal nur als grafischer Akzent;
-> Schnitte Regular bis Bold; Logos aus dem Logopaket. Die Live-Seiten
-> weichen davon heute noch ab (siehe unten). Ein Umbau der Startseite nach
-> CI liegt auf dem Zweig `claude/adoring-darwin-d7bgnp` (Commit `9f19698`),
-> ist aber nicht übernommen.
+> Schnitte Regular bis Bold; Logos aus dem Logopaket. **Seit 2026-12-12:**
+> Glas, Unschärfe und Schatten werden ins CI aufgenommen (Aussage des
+> Inhabers); die Glas-Bausteine dieses Dokuments sind damit gedeckt.
+> Ein Umbau der Startseite nach dem älteren CI-Stand liegt auf dem Zweig
+> `claude/adoring-darwin-d7bgnp` (Commit `9f19698`), ist aber nicht übernommen.
 
-Es gibt kein gemeinsames Stylesheet: Jede Seite trägt ihr CSS inline im
-`<style>`-Block und definiert die Tokens in `:root` selbst. Wer einen Token
+Jede Seite trägt ihr CSS inline im `<style>`-Block und definiert die Tokens
+in `:root` selbst. Einzige Ausnahme: `assets/flow-ui.css` und
+`assets/flow-ui.js` (siehe „Interaktion“) werden von `index`, `websites`,
+`sumflow`, `changelog` und `links` gemeinsam geladen und nutzen deren Tokens. Wer einen Token
 ändert, ändert ihn **in jeder Seite**. Maßgeblich ist `index.html`;
 Abweichungen anderer Seiten stehen unter „Bekannte Abweichungen“.
 
@@ -201,6 +204,37 @@ transparent → Weiß 95 % → transparent, eingerückt 14–18 %).
 - **`prefers-reduced-motion`** wird auf allen gestalteten Seiten respektiert:
   Animationen und Übergänge auf ~0, Endzustände sofort sichtbar.
 
+## Interaktion (`assets/flow-ui.*`)
+
+Nach Apples Bewegungsprinzipien: Reaktion beim Drücken, Bewegung folgt dem
+Finger, jede Animation lässt sich mittendrin umkehren.
+
+- **Federn statt fester Dauern.** Zwei Größen: Ansprechzeit (s) und
+  Dämpfung (1 = kein Überschwingen). Standard 1,0 / .34–.42 s. Überschwingen
+  (Dämpfung .8) nur nach einem schnellen Wisch, der zurückfedert.
+  Federn starten immer am aktuellen Bildschirmwert und übernehmen die
+  Fingergeschwindigkeit.
+- **Wischen:** Ziel wird aus dem Schwung vorausberechnet
+  (`y + v/1000·.998/.002`), über Grenzen hinaus Gummiband.
+- **Druck-Feedback:** Buttons, Linkkarten, Schließen-Knöpfe geben beim
+  Drücken nach (`scale(.97)`, 100 ms). Nicht auf Karten mit Neigeeffekt.
+- **Mobilmenü (`.fu-menu`, `.fu-sheet`):** unter 861 px runder Glasknopf
+  rechts in der Navigation; öffnet ein Glas-Sheet von unten (Radius 30 px,
+  `blur(30px)`, tiefer Schatten, Abdunkelung 38 %). Nach unten ziehen oder
+  wischen schließt; Escape, Tippen daneben, Fokus bleibt im Sheet.
+- **Fenster (`.ov`):** wachsen aus dem angeklickten Link (Ursprung =
+  Mitte des Auslösers, Maßstab .2 → 1, Unschärfe 10 px → 0) und schrumpfen
+  auf demselben Weg zurück. Auf Touch-Geräten nach unten wegwischbar, wenn
+  der Text ganz oben steht. Escape schließt nur die oberste Ebene.
+  `om()`/`cm()` der Seiten werden ersetzt; `sumflow.html#impressum`,
+  `#agb`, `#widerruf`, `#eula` öffnen das Fenster direkt.
+- **FAQ:** Antworthöhe per Feder, ein zweiter Klick kehrt mitten in der
+  Bewegung um.
+- **Bedienungshilfen:** `prefers-reduced-motion` → Überblenden statt Gleiten
+  und Wachsen; `prefers-reduced-transparency` → Glas wird deckend, keine
+  Unschärfe; `prefers-contrast: more` → kräftigere Grautöne, deckende
+  Flächen, Navy-Kanten.
+
 ## Zugänglichkeit
 
 - Fokus: `outline: 2px solid var(--teal)`, Abstand 3 px.
@@ -236,9 +270,10 @@ Festgehalten, nicht behoben.
 4. **Viele Zwischengrößen:** `sumflow.html` allein nutzt über 30
    verschiedene `font-size`-Werte zwischen .71 und 1.3 rem; eine feste
    Stufenleiter fehlt.
-5. **Abweichung vom CI-Datenblatt:** Glas, Farbflecken, Verläufe, Schatten,
-   Korn und ExtraBold (h1, 800) sind laut CI nicht vorgesehen, prägen aber
-   alle Seiten außer `index.html` auf dem CI-Zweig.
+5. **Abweichung vom CI-Datenblatt:** Farbflecken, Verläufe, Korn und
+   ExtraBold (h1, 800) sind laut CI nicht vorgesehen, prägen aber alle
+   Seiten außer `index.html` auf dem CI-Zweig. Glas, Unschärfe und Schatten
+   gehören seit 2026-12-12 zum CI.
 6. **Spannung zu `PRODUCT.md`:** Glas, driftendes Farblicht und
    Hover-Effekte sind die aufwendigste Schicht des Systems. `PRODUCT.md`
    verlangt „ruhig, präzise, Werkstatt“ und schnelle Seiten auf schwachen

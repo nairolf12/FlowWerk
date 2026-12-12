@@ -669,6 +669,8 @@ p,li{text-wrap:pretty}
 </script>
 <!-- Hinweis: Sobald der Verkauf wieder aktiv ist (SALES_ENABLED=true),
      oben "OutOfStock" auf "https://schema.org/InStock" ändern. -->
+<link rel="stylesheet" href="assets/flow-ui.css">
+<script src="assets/flow-ui.js" defer></script>
 </head>
 <body>
 <script>
@@ -931,10 +933,10 @@ function ckProceed(){
   </div>
 </div>
 
-<div class="ov" id="ovi"><div class="modal"><button class="mcl" onclick="cm('ovi')" aria-label="Schließen">&#10005;</button><h2>Impressum</h2><p class="msub">Angaben gem&auml;&szlig; &sect;5 DDG</p><div class="legal" id="ovi-c"></div></div></div>
-<div class="ov" id="ovd"><div class="modal"><button class="mcl" onclick="cm('ovd')" aria-label="Schließen">&#10005;</button><h2>Datenschutzerkl&auml;rung</h2><p class="msub">Gem&auml;&szlig; DSGVO / Art. 13 DSGVO</p><div class="legal" id="ovd-c"></div></div></div>
-<div class="ov" id="ova"><div class="modal"><button class="mcl" onclick="cm('ova')" aria-label="Schließen">&#10005;</button><h2>Allgemeine Gesch&auml;ftsbedingungen</h2><p class="msub">Stand: <span class="agbd"></span></p><div class="legal" id="ova-c"></div></div></div>
-<div class="ov" id="ovw"><div class="modal"><button class="mcl" onclick="cm('ovw')" aria-label="Schließen">&#10005;</button><h2>Widerrufsbelehrung</h2><p class="msub">F&uuml;r digitale Inhalte (Software/Lizenzschl&uuml;ssel) gem&auml;&szlig; &sect;356 Abs. 5 BGB</p><div class="legal" id="ovw-c"></div></div></div>
+<div class="ov" id="ovi" role="dialog" aria-modal="true" aria-label="Impressum"><div class="modal"><button class="mcl" onclick="cm('ovi')" aria-label="Schließen">&#10005;</button><h2>Impressum</h2><p class="msub">Angaben gem&auml;&szlig; &sect;5 DDG</p><div class="legal" id="ovi-c"></div></div></div>
+<div class="ov" id="ovd" role="dialog" aria-modal="true" aria-label="Datenschutzerklärung"><div class="modal"><button class="mcl" onclick="cm('ovd')" aria-label="Schließen">&#10005;</button><h2>Datenschutzerkl&auml;rung</h2><p class="msub">Gem&auml;&szlig; DSGVO / Art. 13 DSGVO</p><div class="legal" id="ovd-c"></div></div></div>
+<div class="ov" id="ova" role="dialog" aria-modal="true" aria-label="Allgemeine Geschäftsbedingungen"><div class="modal"><button class="mcl" onclick="cm('ova')" aria-label="Schließen">&#10005;</button><h2>Allgemeine Gesch&auml;ftsbedingungen</h2><p class="msub">Stand: <span class="agbd"></span></p><div class="legal" id="ova-c"></div></div></div>
+<div class="ov" id="ovw" role="dialog" aria-modal="true" aria-label="Widerrufsbelehrung"><div class="modal"><button class="mcl" onclick="cm('ovw')" aria-label="Schließen">&#10005;</button><h2>Widerrufsbelehrung</h2><p class="msub">F&uuml;r digitale Inhalte (Software/Lizenzschl&uuml;ssel) gem&auml;&szlig; &sect;356 Abs. 5 BGB</p><div class="legal" id="ovw-c"></div></div></div>
 
 <div class="ck-bar" id="ckbar" role="region" aria-label="Hinweis zum Datenschutz">
   <div class="ck-t">Diese Website verwendet keine Tracking-Cookies und keine Analyse-Tools. <a href="datenschutz.html" style="color:var(--blue2);text-decoration:underline">Datenschutzerkl&auml;rung</a></div>

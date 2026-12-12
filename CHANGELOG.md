@@ -8,6 +8,27 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ## 2026-12-12
 
+- **Bewegung und Material nach Apple-Prinzipien** (Glas, Unschärfe und
+  Schatten werden ins CI aufgenommen). Neu: `assets/flow-ui.css` und
+  `assets/flow-ui.js`, geladen von `index`, `websites`, `sumflow`,
+  `changelog`, `links`:
+  - Mobilmenü: unter 861 px gab es bisher gar kein Menü. Jetzt runder
+    Menüknopf, Glas-Sheet von unten, mit dem Finger ziehbar und
+    wegwischbar (Federn, Schwung-Projektion, Gummiband), Escape, Fokusführung
+  - Druck-Feedback auf Buttons, Linkkarten und Schließen-Knöpfen
+  - Rechtstext- und Impressum-Fenster wachsen aus dem angeklickten Link
+    und schrumpfen dorthin zurück; auf dem Handy nach unten wegwischbar;
+    Escape schließt nur das oberste Fenster; Tab bleibt im Fenster;
+    Fokus kehrt zum Auslöser zurück
+  - FAQ auf `sumflow.html`: Antworten öffnen per Feder, jederzeit umkehrbar
+  - „Weniger Transparenz“ und „Mehr Kontrast“ der Systemeinstellungen
+    werden respektiert; „Weniger Bewegung“ blendet über statt zu gleiten
+  - `index.html`: Navigation klappt einheitlich bei 860 px um
+- `changelog.html`: Footer repariert. Impressum, AGB, Widerruf und EULA
+  riefen eine Funktion auf, die es auf der Seite nicht gibt (Klick ohne
+  Wirkung); jetzt Links auf `sumflow.html#impressum` usw., die das Fenster
+  direkt öffnen. Produkt-/FAQ-Links zeigen auf `sumflow.html`, E-Mail-Link
+  und Copyright/Version waren leer und sind gefüllt
 - **Live-Stand wiederhergestellt:** Commit `cf7382b` vom 2026-12-03 (Live-Stand
   von flow-werk.de mit Referenzen und Instagram) lag nur auf dem Zweig
   `claude/adoring-darwin-d7bgnp` und fehlte in `main`, auf dem die Arbeit

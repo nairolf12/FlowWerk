@@ -1,0 +1,118 @@
+/* flowWerk – gemeinsame Interaktions-Bausteine
+   Mobilmenü (Sheet), Druck-Feedback, Fenster-Animation, FAQ-Feder,
+   Bedienungshilfen (weniger Bewegung / Transparenz, mehr Kontrast).
+   Nutzt die Farb-Variablen der jeweiligen Seite. Gesteuert von flow-ui.js. */
+
+/* ---------- Druck-Feedback: gibt beim Drücken nach, nicht erst beim Loslassen ---------- */
+.btn:active,.nav-cta:active,.nav-pill:active,.nav-back:active,.pbtn:active,.dlb:active,
+.ck-ok:active,.mcl:active,.fu-menu:active,.fu-sheet-cta:active,.link:active{
+  transform:scale(.97)!important;
+  transition-duration:.1s!important;transition-timing-function:ease-out!important;
+}
+.fu-sheet-list a:active{background:rgba(23,33,43,.06)}
+.fq:active{opacity:.72;transition:opacity .1s ease-out}
+
+/* ---------- Menü-Knopf in der Navigation (nur auf kleinen Bildschirmen) ---------- */
+.fu-menu{
+  display:none;align-items:center;justify-content:center;flex-shrink:0;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;color:var(--navy);
+  background:rgba(255,255,255,.62);border:1px solid rgba(23,33,43,.1);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 20px -14px rgba(23,33,43,.6);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.fu-menu svg{display:block}
+.fu-menu:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:860px){
+  .fu-menu{display:inline-flex}
+  .nav-i .nav-cta,.nav-i .nav-pill{margin-left:auto}
+  .nav-i{gap:10px}
+}
+
+/* ---------- Sheet ---------- */
+.fu-scrim{
+  position:fixed;inset:0;z-index:9000;background:rgba(23,33,43,.38);
+  opacity:0;visibility:hidden;-webkit-tap-highlight-color:transparent;
+}
+.fu-sheet{
+  position:fixed;left:8px;right:8px;bottom:8px;z-index:9001;
+  max-width:560px;margin:0 auto;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius:30px;
+  background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(246,247,244,.74));
+  border:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(23,33,43,.03) inset,
+             0 30px 80px -20px rgba(23,33,43,.55),0 8px 24px -12px rgba(23,33,43,.3);
+  visibility:hidden;transform:translateY(110%);
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.fu-grab{display:flex;justify-content:center;padding:4px 0 12px;cursor:grab}
+.fu-grab span{width:38px;height:5px;border-radius:3px;background:rgba(23,33,43,.2)}
+.fu-sheet-list{list-style:none;margin:0;padding:0}
+.fu-sheet-list a{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:54px;padding:0 14px;border-radius:16px;
+  font-size:1.12rem;font-weight:650;letter-spacing:-.01em;color:var(--navy);
+  -webkit-tap-highlight-color:transparent;transition:background .15s;
+}
+.fu-sheet-list a::after{content:"";width:8px;height:8px;border-right:2px solid rgba(23,33,43,.3);border-top:2px solid rgba(23,33,43,.3);transform:rotate(45deg)}
+.fu-sheet-list a[aria-current="page"]{background:rgba(255,255,255,.75)}
+.fu-sheet-list li+li a{box-shadow:0 -1px 0 rgba(23,33,43,.07)}
+.fu-sheet-list a:focus-visible,.fu-sheet-cta:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fu-sheet-cta{
+  display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:52px;border-radius:999px;
+  font-size:1rem;font-weight:700;color:var(--on-navy,#F6F7F4);background:var(--navy);
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 14px 28px -14px rgba(23,33,43,.85);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.fu-sheet-cta.blue{color:#fff;background:linear-gradient(140deg,var(--blue),var(--blue-deep));box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 14px 28px -12px rgba(59,130,246,.9)}
+.fu-sheet-cta .long{display:inline!important}
+
+/* ---------- Fenster: JS übernimmt Einblenden/Ausblenden ---------- */
+.ov.fu,.ov.fu.show,.ov.fu.open{animation:none!important;transition:none!important}
+.ov.fu .modal{animation:none!important;will-change:transform,opacity}
+
+/* ---------- FAQ: Höhe per Feder statt fester max-height ---------- */
+.fu-faq .fa{max-height:none!important;transition:none!important;height:0}
+.fu-faq .fi.open .fa{max-height:none!important}
+
+/* ---------- Weniger Transparenz: Glas wird satt und ruhig ---------- */
+@media (prefers-reduced-transparency:reduce){
+  :root{
+    --glass:linear-gradient(150deg,#FFFFFF,#F9FAF8);
+    --glass-solid:linear-gradient(150deg,#FFFFFF,#F9FAF8);
+    --glass-brd:rgba(23,33,43,.12);
+    --glass-d:#223040;
+  }
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .nav,.nav.scrolled,.nav.solid{background:var(--off)!important}
+  .ov{background:rgba(23,33,43,.82)!important}
+  .modal{background:#fff!important}
+  .fu-sheet{background:#fff;border-color:rgba(23,33,43,.12)}
+  .fu-scrim{background:rgba(23,33,43,.6)}
+  .fu-menu{background:#fff}
+}
+
+/* ---------- Mehr Kontrast: kräftigere Schrift und klare Kanten ---------- */
+@media (prefers-contrast:more){
+  :root{
+    --ink-2:rgba(23,33,43,.9);
+    --ink-3:rgba(23,33,43,.84);
+    --on-navy-3:rgba(246,247,244,.86);
+    --glass:linear-gradient(150deg,#FFFFFF,#FFFFFF);
+    --glass-solid:#FFFFFF;
+    --glass-brd:rgba(23,33,43,.45);
+  }
+  .fu-sheet{background:#fff;border:2px solid var(--navy)}
+  .fu-menu{background:#fff;border:2px solid var(--navy)}
+  .fu-sheet-list li+li a{box-shadow:0 -1px 0 rgba(23,33,43,.3)}
+  .modal{background:#fff!important;border:2px solid var(--navy)!important}
+}
+
+/* ---------- Weniger Bewegung: Druck-Feedback ohne Skalierung ---------- */
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.nav-cta:active,.nav-pill:active,.nav-back:active,.pbtn:active,.dlb:active,
+  .ck-ok:active,.mcl:active,.fu-menu:active,.fu-sheet-cta:active,.link:active{transform:none!important;opacity:.75}
+}

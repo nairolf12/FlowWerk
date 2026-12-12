@@ -22,6 +22,7 @@ changelog.html             ← Versionshistorie sumFlow (gestylt)
 datenschutz.html           ← Datenschutzerklärung sumFlow
 datenschutz-flowwerk.html  ← Datenschutzerklärung flowWerk
 404.html                   ← Fehlerseite (absolute Pfade)
+assets/flow-ui.css, .js     ← Mobilmenü, Fenster-Animation, FAQ, Bedienungshilfen (gemeinsam für 5 Seiten)
 .htaccess                  ← HTTPS/Weiterleitungen, Caching, Sicherheits-Header
 beispiele/                 ← Beispiel-PDFs als Bilder für sumflow.html (PNG + WebP 400/800)
 downloads/                 ← Installer (versionsnummeriert)
