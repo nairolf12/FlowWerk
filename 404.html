@@ -13,6 +13,7 @@
    Bewusst keine Einbindung von Google Fonts: so wird beim Seitenaufruf
    keine IP-Adresse der Besucher an Dritte übertragen.
    Variabler Schnitt, deckt die Strichstärken 200 bis 800 ab.
+   Alle Pfade absolut: die Seite wird für beliebige URLs ausgeliefert.
    ------------------------------------------------------------------ */
 @font-face{
   font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;
@@ -25,34 +26,89 @@
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
+:root{
+  --navy:#17212B; --off:#F6F7F4; --teal:#19B8A6; --teal-deep:#0A7569;
+  --ink:#17212B; --ink-2:rgba(23,33,43,.74); --ink-3:rgba(23,33,43,.64);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-  background:#F6F7F4;color:#17212B;min-height:100vh;display:flex;
-  flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:32px;-webkit-font-smoothing:antialiased}
-.code{font-size:6rem;font-weight:800;letter-spacing:-.04em;color:#17212B;
-  line-height:1;margin-bottom:16px}
-h1{font-size:1.3rem;font-weight:700;margin-bottom:10px;color:#17212B}
-p{color:rgba(23,33,43,.64);font-size:.95rem;margin-bottom:32px;max-width:400px;line-height:1.7}
-a{display:inline-block;padding:13px 32px;border-radius:11px;
-  background:#17212B;color:#F6F7F4;
-  text-decoration:none;font-weight:700;font-size:.95rem;transition:opacity .2s;box-shadow:0 14px 32px rgba(23,33,43,.18)}
-a:hover{opacity:.87}
-.logo{position:fixed;top:28px;display:flex;align-items:center;gap:10px;font-size:1.1rem;letter-spacing:-.03em;color:#17212B}
+html{-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font);background:var(--off);color:var(--ink);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:28px 24px 40px;line-height:1.6;
+}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+.logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;letter-spacing:-.03em;color:var(--navy);text-decoration:none;align-self:center}
 .logo b{font-weight:700}
+.logo span{font-weight:400}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:460px;padding:48px 0}
+
+/* Die gerissene Welle: der Navy-Teil bleibt, der Teal-Teil ist abgesackt */
+.wave{width:min(220px,60vw);height:auto;overflow:visible;margin-bottom:60px}
+.wave path{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.wave .w1{stroke:var(--navy);animation:draw .9s var(--ease) .1s forwards}
+.wave .w2{stroke:var(--teal);transform-box:fill-box;transform-origin:0% 50%;
+  animation:draw .9s var(--ease) .1s forwards,snap .7s cubic-bezier(.5,0,.75,1.4) 1.15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes snap{to{transform:translate(10px,22px) rotate(16deg)}}
+
+.code{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:14px}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--navy);margin-bottom:16px}
+p{color:var(--ink-2);font-size:1rem;line-height:1.7;margin-bottom:32px}
+
+.home{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;
+  background:linear-gradient(140deg,#243342,var(--navy) 55%);color:var(--off);
+  font-weight:700;font-size:.95rem;text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 18px 34px -16px rgba(23,33,43,.85);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.home:hover{transform:translateY(-2px)}
+.home svg{width:17px;height:17px;transition:transform .35s var(--ease)}
+.home:hover svg{transform:translateX(-4px)}
+
+.more{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:26px;font-size:.92rem}
+.more a{color:var(--teal-deep);font-weight:700;text-decoration:none;padding:6px 2px;border-bottom:1px solid rgba(10,117,105,.3)}
+.more a:hover{border-bottom-color:currentColor}
+
+@media(prefers-reduced-motion:reduce){
+  .wave path{animation:none!important;stroke-dashoffset:0}
+  .wave .w2{transform:translate(10px,22px) rotate(16deg)}
+  .home,.home svg{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="logo">
+<header>
+<a class="logo" href="/" aria-label="flowWerk Startseite">
   <svg width="26" height="13" viewBox="3 -10 126 62" aria-hidden="true">
     <path d="M4 12 C 16 12, 20 44, 32 44 C 44 44, 46 22, 58 22" fill="none" stroke="#17212B" stroke-width="14" stroke-linecap="butt"/>
     <path d="M58 22 C 70 22, 72 44, 84 44 C 100 44, 106 8, 124 -4" fill="none" stroke="#19B8A6" stroke-width="14" stroke-linecap="butt"/>
   </svg>
   <span><b>flow</b>Werk</span>
-</div>
-<div class="code">404</div>
-<h1>Seite nicht gefunden</h1>
-<p>Die gesuchte Seite existiert nicht oder wurde verschoben.</p>
-<a href="/">Zur Startseite</a>
+</a>
+</header>
+
+<main>
+  <svg class="wave" viewBox="0 -14 140 80" aria-hidden="true">
+    <path class="w1" pathLength="100" d="M4 12 C 16 12, 20 44, 32 44 C 44 44, 46 22, 58 22"/>
+    <path class="w2" pathLength="100" d="M66 22 C 78 22, 80 44, 92 44 C 108 44, 114 8, 132 -4"/>
+  </svg>
+  <div class="code">Fehler 404</div>
+  <h1>Hier reißt der Flow ab.</h1>
+  <p>Diese Seite gibt es nicht oder nicht mehr. Vielleicht hat sich ein Link verschoben – von hier aus geht es weiter:</p>
+  <a class="home" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+    Zur Startseite
+  </a>
+  <nav class="more" aria-label="Weitere Seiten">
+    <a href="/sumflow.html">sumFlow – Buchhaltung</a>
+    <a href="/websites.html">Websites für kleine Betriebe</a>
+  </nav>
+</main>
 </body>
 </html>

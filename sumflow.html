@@ -407,6 +407,17 @@ h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:700;line-height:1.12;letter-sp
 .dlb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .dln{font-size:.78rem;color:var(--ink-3);line-height:1.68}
 .dln b{color:var(--ink-2);font-weight:700}
+/* Bestätigung nach Klick auf Download */
+.dlok{display:flex;align-items:flex-start;gap:10px;margin:-4px 0 18px;padding:12px 14px;border-radius:12px;
+  font-size:.86rem;line-height:1.55;color:var(--ink-2);text-align:left;
+  background:rgba(25,184,166,.09);border:1px solid rgba(25,184,166,.28);
+  animation:dlokIn .45s var(--ease) both}
+.dlok b{color:var(--navy);font-weight:700}
+.dlok svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;fill:none;stroke:var(--teal-deep);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dlok svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:dlokCk .5s var(--ease) .2s forwards}
+@keyframes dlokIn{from{opacity:0;transform:translateY(-6px)}}
+@keyframes dlokCk{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dlok,.dlok svg path{animation:none;stroke-dashoffset:0}}
 .dlf{text-align:center;margin-top:30px;font-size:.88rem;color:var(--ink-3);position:relative;z-index:3}
 .dlf a{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
 
@@ -963,6 +974,19 @@ document.querySelectorAll('.dvt').forEach(e=>e.textContent='sumFlow '+V.v+' \u00
 document.querySelectorAll('.agbd').forEach(e=>e.textContent=V.date);
 document.getElementById('dlm').href=V.dlMac;
 document.getElementById('dlw').href=V.dlWin;
+// Nach dem Klick auf Download: kurze Bestätigung mit dem nächsten Schritt
+[['dlm','<b>Download läuft.</b> Danach DMG öffnen und sumFlow in Programme ziehen – in einer halben Minute bist du startklar.'],
+ ['dlw','<b>Download läuft.</b> Danach Installer starten und den Anweisungen folgen – in einer halben Minute bist du startklar.']]
+.forEach(function(d){
+  var a=document.getElementById(d[0]);
+  a.addEventListener('click',function(){
+    var ok=a.nextElementSibling&&a.nextElementSibling.classList.contains('dlok')?a.nextElementSibling:null;
+    if(ok){ok.remove()}
+    ok=document.createElement('div');ok.className='dlok';ok.setAttribute('role','status');
+    ok.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>'+d[1]+'</span>';
+    a.insertAdjacentElement('afterend',ok);
+  });
+});
 const SALES_ENABLED=false; // <-- auf true setzen, um den Kaufen-Button wieder zu aktivieren
 if(SALES_ENABLED){
   document.getElementById('buybtn').removeAttribute('href');

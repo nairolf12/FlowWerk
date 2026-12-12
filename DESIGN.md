@@ -174,6 +174,11 @@ transparent → Weiß 95 % → transparent, eingerückt 14–18 %).
   (`.ticker`), Bento-Raster der Funktionen (`.bento`, `.bc`), Rechnungsvorschau,
   Versionsleiste (`.vstrip`), Download-Karten (`.dlc`).
 - **Impressum** als Modal (`.ov` / `.modal`) aus dem Footer.
+- **Download-Bestätigung** (`.dlok`, `sumflow.html`): erscheint nach dem
+  Klick unter dem Download-Button, Teal-Fläche mit eingezeichnetem Haken,
+  nennt den nächsten Schritt; `role="status"`.
+- **404** (`404.html`): großes Wellen-Signet, dessen Teal-Hälfte nach dem
+  Einzeichnen absackt („Hier reißt der Flow ab.“), dazu drei Wege weiter.
 
 ## Bewegung
 
@@ -213,8 +218,8 @@ Festgehalten, nicht behoben.
    `--max 1240px` statt der Skala aus `index.html`, dazu Alias-Tokens
    (`--s1`, `--t1`, `--blue2`, `--border` …) für Inline-Styles.
    Die Glas-Deckkraft schwankt leicht (74/44 % vs. 76/46 %).
-2. **Nicht ans System angeschlossen:** `404.html` und
-   `datenschutz*.html` haben kein `:root` und keine Tokens; `links.html`
+2. **Nicht ans System angeschlossen:** `datenschutz*.html` haben kein
+   `:root` und keine Tokens (`404.html` seit 2026-12-12 angeschlossen); `links.html`
    setzt Schriftgrößen in px (12–17 px) statt rem.
 3. ~~Kontrast unter WCAG AA~~ – behoben am 2026-12-11 (Tokens angehoben,
    hart codierte Grautöne auf Datenschutz- und Changelog-Seite ersetzt).

@@ -17,6 +17,11 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 - `sumflow.html`: vier Schließen-Buttons der Rechtstext-Fenster mit
   `aria-label="Schließen"`
 - `.gitignore` für den lokalen Ordner `upload/`
+- `404.html` neu: Wellen-Signet, das in der Mitte abreißt, Überschrift
+  „Hier reißt der Flow ab.“, Wege zu Startseite, sumFlow und Websites;
+  an die Design-Tokens angeschlossen, `<header>`/`<main>`, reduced-motion
+- `sumflow.html`: nach Klick auf einen Download-Button erscheint darunter
+  eine Bestätigung mit dem nächsten Installationsschritt
 
 ## 2026-12-11
 
