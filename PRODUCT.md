@@ -78,8 +78,8 @@ und weicht heute noch davon ab.
   („Guten Tag, …“).
 - Kurze Sätze, konkrete Wörter, Fachbegriffe nur, wo die Zielgruppe sie selbst
   benutzt (EÜR, Mahnung, Lieferschein).
-- Offen: ob die Marke als „wir“ oder als „ich“ spricht. Heute nutzt die
-  Startseite „wir“, die Websites-Seite „ich“.
+- Die Marke spricht als „wir“ (entschieden am 2026-12-17). Fragen in
+  Kundenstimme („Kann ich …“) und Rechtstexte bleiben unverändert.
 
 ## Seiten und ihr Modus
 
