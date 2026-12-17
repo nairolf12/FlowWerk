@@ -54,6 +54,9 @@ Seitenverhältnis ändert. `tools/` nicht hochladen.
    **und** `softwareVersion` / `datePublished` im JSON-LD.
 3. `changelog.html` ergänzen (Text wortgleich aus der `CHANGELOG.md` des
    App-Projekts), Badge „Aktuelle Version“ auf den neuen Eintrag verschieben.
+   Den HTML-Block erzeugt
+   `python3 tools/changelog2html.py PFAD/CHANGELOG.md "Version X.Y.Z"`;
+   die Badge-Zeile beim bisherigen Eintrag entfernen.
 4. `lastmod` in `sitemap.xml` für die geänderten Seiten setzen.
 5. Committen und pushen (Versionierung), dann die geänderten Dateien und
    neuen Installer manuell hochladen.

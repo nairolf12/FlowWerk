@@ -6,6 +6,26 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ---
 
+## 2026-12-17
+
+- **sumFlow 3.9.0 vorbereitet** (Installer folgen, Download-Links zeigen
+  noch auf 3.8.0):
+  - `changelog.html`: Eintrag „Version 3.9.0 – Dezember 2026“, Badge
+    „Aktuelle Version“ verschoben. Text vorläufig aus dem Abschnitt
+    „Unveröffentlicht“ der App-CHANGELOG; vor dem Hochladen mit dem
+    3.9.0-Abschnitt abgleichen
+  - `sumflow.html`: Versionsblock `v`/`date` und JSON-LD
+    `softwareVersion`/`datePublished` auf 3.9.0 / Dezember 2026
+  - `sitemap.xml`: `lastmod` für `sumflow.html` und `changelog.html`
+- **Editionen auf `sumflow.html`:** Preiskarte heißt „sumFlow“
+  („Einzellizenz für Kleinunternehmer nach § 19 UStG“); neue Karte
+  „sumFlow Pro – In Vorbereitung“ ohne Preis, ohne Kaufmöglichkeit und
+  ohne Funktionsliste; zwei FAQ-Einträge (Unterschied der Editionen,
+  bisherige Schlüssel gelten weiter). JSON-LD `offers` und
+  `SALES_ENABLED` unverändert
+- `tools/changelog2html.py`: erzeugt den HTML-Block für `changelog.html`
+  aus der CHANGELOG.md des App-Projekts (gegen 3.8.0/3.7.1/3.7.0 geprüft)
+
 ## 2026-12-12
 
 - **Bewegung und Material nach Apple-Prinzipien** (Glas, Unschärfe und
