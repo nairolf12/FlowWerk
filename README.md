@@ -68,6 +68,28 @@ Niemals interne Werkzeuge oder Schlüsseldateien in `downloads/` ablegen.
 2. Im JSON-LD `availability` von `OutOfStock` auf `InStock` ändern.
 3. Committen und `sumflow.html` hochladen.
 
+## sumFlow Pro starten
+Bis zum Start zeigt `sumflow.html` die Karte „sumFlow Pro – In Vorbereitung“
+ohne Preis und ohne Funktionsliste. Preis und Funktionen kommen erst zum
+Start in die Datei, weil Seite und Repository öffentlich sind.
+
+1. In `sumflow.html` den Block `const PRO={…}` füllen: `price` (z. B.
+   `'149'`), `desc` (ein Satz zur Zielgruppe), `features` (Liste der
+   Pro-Funktionen, nur was in der App wirklich vorhanden ist) und
+   `stripeUrl` (eigener Stripe-Zahlungslink für Pro).
+2. `const PRO_ENABLED=false;` auf `true` setzen. Die Preisübersicht zeigt
+   dann drei Karten. Die FAQ „Für wen ist sumFlow geeignet?“ und „Was ist der
+   Unterschied …?“ wechseln von selbst. Der Kaufknopf folgt `SALES_ENABLED`.
+3. Von Hand ändern: `<title>`, `description`, `og:title`,
+   `og:description`, JSON-LD `description` und die Fußzeile von
+   „Kleingewerbe (und Freiberufler)“ auf „Selbstständige und kleine
+   Unternehmen“. Auf `index.html` gilt das Gleiche für die sumFlow-Karte.
+4. JSON-LD `offers` als Liste mit einem zweiten Angebot „sumFlow Pro“ zum
+   Pro-Preis. `availability` wie beim Standardangebot.
+5. AGB (§3 „Einzellizenz“) und EULA müssen beide Editionen abdecken. Das
+   klärt der Inhaber vorher.
+6. Changelog-Eintrag, `lastmod` in `sitemap.xml`, committen, hochladen.
+
 ## Hinweis
 Dieses Repository ist öffentlich. Keine Zugangsdaten, internen
 Infrastrukturdetails oder Kundendaten ablegen.

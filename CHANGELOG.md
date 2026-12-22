@@ -24,6 +24,14 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
   `SALES_ENABLED` unverändert
 - **Markenstimme „wir“:** `websites.html` spricht nicht mehr als „ich“,
   sondern als „wir“ (11 Stellen). Das Kundenzitat bleibt im Wortlaut
+- **sumFlow Pro vorbereitet (nicht sichtbar):** Schalter `PRO_ENABLED`
+  und Datenblock `PRO` in `sumflow.html`. Bei `false` bleibt die Seite
+  unverändert (gegen den Live-Stand geprüft). Bei `true` erscheint Pro als
+  dritte Preiskarte mit Preis, Funktionen und eigenem Stripe-Link, und die
+  FAQ-Antworten wechseln. Das Kauf-Fenster zeigt Edition und Betrag.
+  Ablauf in der README unter „sumFlow Pro starten“
+- `sumflow.html`: Konsolenfehler behoben, wenn der Mauszeiger eine Karte
+  schnell verlässt
 - `tools/changelog2html.py`: erzeugt den HTML-Block für `changelog.html`
   aus der CHANGELOG.md des App-Projekts (gegen 3.8.0/3.7.1/3.7.0 geprüft)
 
