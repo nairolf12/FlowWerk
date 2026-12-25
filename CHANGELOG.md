@@ -12,6 +12,7 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
   Wirtschafts-Identifikationsnummer (§ 139c AO) ergänzt, in `index.html`,
   `websites.html` und `sumflow.html` (neue Felder `ustid`/`widnr` im
   Versionsblock). Der Hinweis nach § 19 UStG bleibt
+- `links.html`: USt-IdNr. in der Impressum-Zeile ergänzt
 
 ## 2026-12-17
 
