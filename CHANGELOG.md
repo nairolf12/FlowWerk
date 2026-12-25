@@ -6,6 +6,13 @@ funktionalen Änderungen der Software sumFlow stehen ausschließlich in
 
 ---
 
+## 2026-12-24
+
+- **Impressum:** Umsatzsteuer-Identifikationsnummer (§ 27a UStG) und
+  Wirtschafts-Identifikationsnummer (§ 139c AO) ergänzt, in `index.html`,
+  `websites.html` und `sumflow.html` (neue Felder `ustid`/`widnr` im
+  Versionsblock). Der Hinweis nach § 19 UStG bleibt
+
 ## 2026-12-17
 
 - **sumFlow 3.9.0 veröffentlicht:**
